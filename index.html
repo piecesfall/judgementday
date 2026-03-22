@@ -1,0 +1,4193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>审判日 - Judgment Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"></noscript>
+<script>
+// Force font link to load even if onload doesn't fire (network blocked)
+setTimeout(function(){var l=document.querySelector('link[media="print"]');if(l)l.media='all';},3000);
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#141419;--bg2:#1c1c24;--bg3:#26262f;--gold:#c4a882;--gold2:#ddd0b8;
+--red:#b06868;--red2:#d49090;--purple:#606878;--purple2:#8a94a8;
+--text:#f0ede8;--text2:#a8a0a0;--green:#7aaa7a;--blue:#7a8a9a;
+--card-shadow:0 2px 6px rgba(0,0,0,0.4);
+--glow-gold:0 0 10px rgba(196,168,130,0.25);
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Noto Serif SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB',serif;background:var(--bg);color:var(--text)}
+button{font-family:'Noto Serif SC','PingFang SC','Microsoft YaHei',serif;cursor:pointer;border:none;outline:none;-webkit-appearance:none;touch-action:manipulation}
+.card{touch-action:manipulation}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:rgba(106,116,136,0.4);border-radius:2px}::-webkit-scrollbar-track{background:transparent}
+
+/* ===== LOADING SCREEN ===== */
+#loadScreen{position:absolute;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#0e0e14 0%,#141419 30%,#181820 60%,#141419 100%);overflow:hidden}
+#loadScreen.hidden{display:none}
+.load-bg-glow{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(196,168,130,0.06) 0%,transparent 70%);top:15%;left:50%;transform:translateX(-50%);animation:loadGlow 4s ease infinite alternate;pointer-events:none}
+.load-bg-glow2{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(106,116,136,0.08) 0%,transparent 70%);bottom:20%;right:10%;animation:loadGlow 5s ease 1s infinite alternate;pointer-events:none}
+@keyframes loadGlow{from{opacity:0.5;transform:translateX(-50%) scale(0.9)}to{opacity:1;transform:translateX(-50%) scale(1.1)}}
+.load-icon{font-size:3.5rem;margin-bottom:20px;animation:loadIconFloat 3s ease infinite;filter:drop-shadow(0 0 20px rgba(196,168,130,0.3))}
+@keyframes loadIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.load-title{font-family:'Ma Shan Zheng',cursive;font-size:3.4rem;color:var(--gold);text-shadow:0 0 40px rgba(196,168,130,0.25),0 2px 4px rgba(0,0,0,0.5);margin-bottom:2px;letter-spacing:6px}
+.load-subtitle{font-size:0.75rem;color:rgba(150,145,135,0.45);margin-bottom:44px;letter-spacing:4px;text-transform:uppercase}
+.load-bar-wrap{width:60%;max-width:260px;height:3px;background:rgba(106,116,136,0.15);border-radius:2px;overflow:hidden;margin-bottom:12px;position:relative}
+.load-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--purple2),var(--gold));border-radius:2px;transition:width 0.15s linear;box-shadow:0 0 10px rgba(196,168,130,0.3)}
+.load-bar-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.06) 50%,transparent 100%);animation:loadShine 2s linear infinite}
+@keyframes loadShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.load-percent{font-size:0.72rem;color:var(--text2);margin-bottom:32px;letter-spacing:1px}
+.load-tips{font-size:0.8rem;color:rgba(150,145,135,0.4);max-width:260px;text-align:center;line-height:1.6;margin-bottom:32px;min-height:2.2em}
+#loadEnterBtn{display:none;background:linear-gradient(135deg,var(--gold),#a08860);color:#111;font-family:'Ma Shan Zheng',cursive;font-size:1.2rem;padding:14px 52px;border-radius:40px;letter-spacing:4px;box-shadow:0 4px 24px rgba(196,168,130,0.25),inset 0 1px 0 rgba(255,255,255,0.2);animation:loadBtnPulse 2.5s ease infinite;cursor:pointer;border:none}
+#loadEnterBtn.show{display:block}
+@keyframes loadBtnPulse{0%,100%{box-shadow:0 4px 24px rgba(196,168,130,0.25);transform:scale(1)}50%{box-shadow:0 4px 36px rgba(196,168,130,0.4);transform:scale(1.02)}}
+#loadEnterBtn:active{transform:scale(0.95)}
+.load-version{position:absolute;bottom:16px;font-size:0.55rem;color:rgba(150,145,135,0.2);letter-spacing:1px}
+
+/* ===== LOBBY ===== */
+#lobby{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:100;background:radial-gradient(ellipse at 50% 30%,#1a1a22 0%,#141419 70%)}
+#lobby.active{display:flex}
+.lobby-title{font-family:'Ma Shan Zheng',cursive;font-size:3.2rem;color:var(--gold);text-shadow:0 0 30px rgba(196,168,130,0.35),0 2px 4px rgba(0,0,0,0.5);margin-bottom:0.15em;letter-spacing:4px}
+.lobby-sub{font-size:0.82rem;color:var(--text2);margin-bottom:2.2em;letter-spacing:2px;opacity:0.7}
+.lobby-field{width:80%;max-width:300px;margin-bottom:1em;display:flex;flex-direction:column;gap:0.35em}
+.lobby-field label{font-size:0.78rem;color:var(--gold);opacity:0.8;letter-spacing:0.5px}
+.lobby-field input,.lobby-field select{background:var(--bg3);border:1px solid rgba(106,116,136,0.4);color:var(--text);padding:0.65em 1em;border-radius:10px;font-size:0.95rem;transition:all 0.2s}
+.lobby-field input:focus,.lobby-field select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(196,168,130,0.2);outline:none}
+#startBtn{background:linear-gradient(135deg,var(--gold),#a08860);color:#111;font-size:1.05rem;font-weight:700;padding:0.85em 2.8em;border-radius:40px;margin-top:1.2em;box-shadow:0 4px 20px rgba(196,168,130,0.3),inset 0 1px 0 rgba(255,255,255,0.15);transition:all 0.2s;letter-spacing:1px}
+#startBtn:active{transform:scale(0.95);box-shadow:0 2px 10px rgba(196,168,130,0.2)}
+
+/* ===== GAME BOARD ===== */
+#game{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1a1a22 0%,var(--bg) 80%)}
+#game.active{display:flex}
+
+/* Top bar (legacy - removed) */
+.deck-info{margin-left:auto;font-size:0.7rem;color:var(--text2);flex-shrink:0}
+.bgm-btn{background:none;border:none;font-size:1.1rem;padding:2px 6px;flex-shrink:0;opacity:0.6;touch-action:manipulation;transition:opacity 0.2s}
+.bgm-btn.playing{opacity:1}
+
+/* Arena */
+.arena{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 56px;position:relative;z-index:5;width:100%;margin:0 auto}
+.arena-label{font-size:0.85rem;color:var(--text2);text-align:center;transition:all 0.3s;line-height:1.5}
+.phase-tag{display:inline-block;font-size:0.68rem;padding:3px 12px;border-radius:20px;margin-bottom:4px;font-weight:700;letter-spacing:0.5px}
+.phase-tag.phase-play{background:rgba(196,168,130,0.1);color:var(--gold);border:1px solid rgba(196,168,130,0.25)}
+.phase-tag.phase-judge{background:rgba(176,104,104,0.1);color:var(--red2);border:1px solid rgba(176,104,104,0.25)}
+.phase-tag.phase-resolve{background:rgba(106,116,136,0.15);color:var(--purple2);border:1px solid rgba(106,116,136,0.3)}
+.arena-cards{display:flex;gap:14px;align-items:center;justify-content:center;transition:all 0.5s}
+.arena-card{width:78px;height:112px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.7rem;transition:all 0.5s ease;position:relative}
+.arena-card.empty{border:2px dashed rgba(106,116,136,0.35);background:rgba(106,116,136,0.04);color:rgba(136,128,120,0.5);font-size:0.65rem;letter-spacing:1px}
+.arena-card.facedown{background:linear-gradient(145deg,#32323e,#24242e);border:2px solid var(--purple2);box-shadow:0 4px 20px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.05)}
+.arena-card.facedown::before{content:'';position:absolute;inset:6px;border:1px solid rgba(106,116,136,0.2);border-radius:6px}
+.arena-card.facedown::after{content:'?';font-size:1.8rem;color:rgba(255,255,255,0.15);font-family:'Ma Shan Zheng',cursive}
+.arena-card.facedown.right-card{animation:slideInRight 0.4s ease}
+.arena-vs{font-family:'Ma Shan Zheng',cursive;font-size:1.6rem;color:var(--red2);text-shadow:0 0 15px rgba(176,104,104,0.4);transition:all 0.4s;opacity:0.9}
+
+/* 3D card flip container */
+.arena-card.flipping{perspective:600px}
+.arena-card.flipping .flip-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d;transform:rotateY(180deg)}
+.arena-card.flipping .flip-face,.arena-card.flipping .flip-back{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px}
+.arena-card.flipping .flip-back{background:linear-gradient(145deg,#32323e,#24242e);z-index:1}
+.arena-card.flipping .flip-back::after{content:'?';font-size:1.8rem;color:rgba(255,255,255,0.15);font-family:'Ma Shan Zheng',cursive}
+.arena-card.flipping .flip-face{transform:rotateY(180deg);padding:6px;text-align:center}
+.arena-card.flipping .flip-face .card-emoji{font-size:1.4rem}
+.arena-card.flipping .flip-face .card-name{font-size:0.65rem;font-weight:700}
+.arena-card.flipping .flip-face .card-pts{font-size:0.7rem;color:var(--gold2);margin-top:2px}
+
+/* Judgment reveal - enlarged cards */
+.arena.judgment-reveal .arena-cards{gap:24px}
+.arena.judgment-reveal .arena-card.revealed{width:115px;height:172px;animation:cardFlipIn 0.6s ease;border-width:2px;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
+.arena.judgment-reveal .arena-card.revealed .card-emoji{font-size:2rem}
+.arena.judgment-reveal .arena-card.revealed .card-name{font-size:0.82rem;font-weight:800}
+.arena.judgment-reveal .arena-card.revealed .card-pts{font-size:0.82rem}
+.arena.judgment-reveal .arena-card.revealed .card-skill{display:block;font-size:0.52rem;color:var(--text2);margin-top:4px;line-height:1.35;text-align:center;padding:0 4px;opacity:0.75;max-width:105px}
+.arena.judgment-reveal .arena-vs{font-size:2.2rem;animation:vsSlam 0.5s ease 0.3s both}
+.arena.judgment-reveal .arena-label{font-size:0.95rem;font-weight:700;color:var(--gold)}
+.arena-explain{font-size:1rem;font-weight:700;color:var(--gold2);text-align:center;margin-top:8px;opacity:0;animation:fadeInOnly 0.5s ease 0.3s forwards;max-width:280px;margin-left:auto;margin-right:auto;line-height:1.5;text-shadow:0 0 10px rgba(176,160,138,0.4);padding:6px 14px;background:rgba(176,160,138,0.08);border-radius:8px;border:1px solid rgba(176,160,138,0.2)}
+
+/* Card win/lose effects */
+.arena-card.card-winner{box-shadow:0 0 30px rgba(196,168,130,0.7),0 0 60px rgba(196,168,130,0.2);border-color:var(--gold)!important;animation:cardWinPulse 0.8s ease infinite alternate}
+.arena-card.card-loser{opacity:0.5;filter:grayscale(0.5) brightness(0.7);transform:scale(0.88) rotate(-3deg);box-shadow:0 0 20px rgba(176,104,104,0.4)}
+.arena-card.card-tie{box-shadow:0 0 20px rgba(106,116,136,0.5)}
+
+/* Impact flash behind arena on reveal */
+.arena-flash{position:absolute;inset:0;pointer-events:none;z-index:1}
+.arena-flash.active{animation:arenaFlash 0.5s ease forwards}
+
+/* Spark particles */
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:2}
+
+@keyframes cardFlipIn{0%{transform:rotateY(90deg) scale(0.7);opacity:0}50%{transform:rotateY(-10deg) scale(1.05)}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes slideInRight{0%{transform:translateX(60px);opacity:0}100%{transform:translateX(0);opacity:1}}
+@keyframes vsSlam{0%{transform:scale(3);opacity:0}60%{transform:scale(0.85)}100%{transform:scale(1);opacity:1}}
+@keyframes cardWinPulse{from{opacity:0.9}to{opacity:1}}
+@keyframes chipDefeat{0%,100%{transform:translateX(0);background:var(--bg3)}25%{transform:translateX(-4px);background:rgba(158,107,107,0.35)}75%{transform:translateX(4px);background:rgba(158,107,107,0.35)}}
+@keyframes chipWin{0%,100%{transform:scale(1)}50%{transform:scale(1.15);box-shadow:0 0 12px rgba(176,160,138,0.6)}}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes arenaFlash{0%{background:radial-gradient(circle,rgba(158,107,107,0.4) 0%,transparent 70%)}100%{background:radial-gradient(circle,transparent 0%,transparent 70%)}}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}}
+
+/* Game log */
+.log-area{display:none}
+.log-entry{font-size:0.8rem;color:var(--text);padding:4px 0;border-bottom:1px solid rgba(106,116,136,0.1);line-height:1.55}
+.log-entry .hl{color:var(--gold)}
+.log-entry .red{color:var(--red2)}
+.log-entry .grn{color:var(--green)}
+
+/* Action buttons */
+.action-bar{display:flex;gap:8px;padding:6px 12px;justify-content:center;flex-shrink:0;flex-wrap:wrap;align-items:center}
+.action-bar button{padding:10px 26px;border-radius:24px;font-size:0.95rem;font-weight:700;transition:all 0.2s;min-height:44px;letter-spacing:0.5px}
+.btn-play{background:linear-gradient(135deg,var(--gold),#a08860);color:#111;box-shadow:0 2px 12px rgba(196,168,130,0.3)}
+.btn-judge{background:linear-gradient(135deg,var(--red),#8a4848);color:#fff;box-shadow:0 2px 12px rgba(176,104,104,0.3)}
+.btn-skip{background:var(--bg3);color:var(--text2);border:1px solid rgba(106,116,136,0.4)}
+.btn-confirm{background:linear-gradient(135deg,var(--green),#5a8a5a);color:#fff;box-shadow:0 2px 12px rgba(122,170,122,0.2)}
+.btn-cancel{background:var(--bg3);color:var(--text2);border:1px solid rgba(106,116,136,0.4)}
+.action-bar button:disabled{opacity:0.3;pointer-events:none}
+.action-bar button:active{transform:scale(0.93)}
+
+/* Hand */
+/* hand-area is now in CIRCLE BOARD section above */
+.card{width:64px;height:90px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;cursor:pointer;transition:all 0.25s;position:relative;flex-shrink:0;border:2px solid transparent;background:var(--bg3);box-shadow:var(--card-shadow);touch-action:manipulation}
+.card:active{transform:scale(0.93)}
+.card.selected{border-color:var(--gold);box-shadow:var(--glow-gold),var(--card-shadow)}
+.card.disabled{opacity:0.3;pointer-events:none}
+.card .zombie-lock{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:0.5rem;color:var(--red2);background:rgba(0,0,0,0.85);padding:2px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.card .card-emoji{font-size:1.3rem;margin-bottom:2px}
+.card .card-name{font-size:0.62rem;font-weight:700;text-align:center;line-height:1.15;opacity:0.95}
+.card .card-pts{position:absolute;top:3px;right:5px;font-size:0.65rem;font-weight:900;color:var(--gold2)}
+.card .card-pts-left{position:absolute;top:3px;left:5px;font-size:0.65rem;font-weight:900;color:var(--gold2)}
+.card .card-desc{display:none}
+
+/* Card color by points - enhanced gradients */
+.card[data-pts="0"]{border-color:rgba(140,140,140,0.5);background:linear-gradient(160deg,#262626 0%,#1c1c1c 100%)}
+.card[data-pts="2"]{border-color:rgba(120,150,190,0.5);background:linear-gradient(160deg,#1e2230 0%,#181c26 100%)}
+.card[data-pts="3"]{border-color:rgba(120,180,130,0.5);background:linear-gradient(160deg,#1c2820 0%,#18201a 100%)}
+.card[data-pts="4"]{border-color:rgba(190,175,130,0.5);background:linear-gradient(160deg,#28221c 0%,#201c18 100%)}
+.card[data-pts="5"]{border-color:rgba(190,140,120,0.5);background:linear-gradient(160deg,#2c2020 0%,#221c1a 100%)}
+.card[data-pts="6"]{border-color:rgba(160,135,175,0.5);background:linear-gradient(160deg,#262028 0%,#1c1820 100%)}
+.card[data-pts="7"]{border-color:rgba(195,115,130,0.5);background:linear-gradient(160deg,#2e2224 0%,#221a1c 100%)}
+/* Card preview overlay */
+#cardPreview{position:absolute;inset:0;background:rgba(10,10,14,0.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:180;padding:20px;touch-action:manipulation}
+#cardPreview.show{display:flex}
+.preview-card{width:155px;height:225px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;position:relative;box-shadow:0 8px 40px rgba(0,0,0,0.6),var(--glow-gold);animation:cardZoomIn 0.25s ease}
+.preview-card .card-pts-left{position:absolute;top:10px;left:12px;font-size:1.2rem;font-weight:900;color:var(--gold2)}
+.preview-card .card-pts{position:absolute;top:10px;right:12px;font-size:1.2rem;font-weight:900;color:var(--gold2)}
+.preview-card .card-emoji{font-size:2.8rem;margin-bottom:6px}
+.preview-card .card-name{font-size:1.05rem;font-weight:700;text-align:center;margin-bottom:8px}
+.preview-card .card-desc{display:block;font-size:0.75rem;color:var(--text2);text-align:center;line-height:1.45;padding:0 4px;border-top:1px solid rgba(196,168,130,0.2);padding-top:8px}
+.preview-card[data-pts="0"]{border:2px solid rgba(140,140,140,0.5);background:linear-gradient(160deg,#262626,#1c1c1c)}
+.preview-card[data-pts="2"]{border:2px solid rgba(120,150,190,0.5);background:linear-gradient(160deg,#1e2230,#181c26)}
+.preview-card[data-pts="3"]{border:2px solid rgba(120,180,130,0.5);background:linear-gradient(160deg,#1c2820,#18201a)}
+.preview-card[data-pts="4"]{border:2px solid rgba(190,175,130,0.5);background:linear-gradient(160deg,#28221c,#201c18)}
+.preview-card[data-pts="5"]{border:2px solid rgba(190,140,120,0.5);background:linear-gradient(160deg,#2c2020,#221c1a)}
+.preview-card[data-pts="6"]{border:2px solid rgba(160,135,175,0.5);background:linear-gradient(160deg,#262028,#1c1820)}
+.preview-card[data-pts="7"]{border:2px solid rgba(195,115,130,0.5);background:linear-gradient(160deg,#2e2224,#221a1c)}
+.preview-actions{display:flex;gap:10px;margin-top:18px}
+.preview-actions button{padding:11px 32px;border-radius:24px;font-size:1rem;font-weight:700;touch-action:manipulation;min-height:44px}
+.preview-hint{color:rgba(150,145,135,0.4);font-size:0.7rem;margin-top:14px;letter-spacing:0.5px}
+@keyframes cardZoomIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Arena revealed card */
+.arena-card.revealed{padding:6px;text-align:center}
+.arena-card.revealed .card-emoji{font-size:1.4rem;transition:font-size 0.4s}
+.arena-card.revealed .card-name{font-size:0.65rem;font-weight:700;transition:font-size 0.4s}
+.arena-card.revealed .card-pts{font-size:0.7rem;color:var(--gold2);margin-top:2px;transition:font-size 0.4s}
+.arena-card.revealed .card-skill{display:none}
+.arena-card[data-pts="0"]{border-color:rgba(140,140,140,0.5);background:linear-gradient(160deg,#262626,#1c1c1c)}
+.arena-card[data-pts="2"]{border-color:rgba(120,150,190,0.5);background:linear-gradient(160deg,#1e2230,#181c26)}
+.arena-card[data-pts="3"]{border-color:rgba(120,180,130,0.5);background:linear-gradient(160deg,#1c2820,#18201a)}
+.arena-card[data-pts="4"]{border-color:rgba(190,175,130,0.5);background:linear-gradient(160deg,#28221c,#201c18)}
+.arena-card[data-pts="5"]{border-color:rgba(190,140,120,0.5);background:linear-gradient(160deg,#2c2020,#221c1a)}
+.arena-card[data-pts="6"]{border-color:rgba(160,135,175,0.5);background:linear-gradient(160deg,#262028,#1c1820)}
+.arena-card[data-pts="7"]{border-color:rgba(195,115,130,0.5);background:linear-gradient(160deg,#2e2224,#221a1c)}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#22222c;border:1px solid rgba(106,116,136,0.3);border-radius:18px;padding:22px;max-width:340px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,0.5)}
+.modal h3{font-family:'Ma Shan Zheng',cursive;color:var(--gold);font-size:1.25rem;margin-bottom:14px;text-align:center;letter-spacing:1px}
+
+/* Bounty guess grid */
+.guess-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.guess-btn{padding:14px 0;border-radius:10px;background:var(--bg3);color:var(--text);font-size:1.1rem;font-weight:700;border:1px solid rgba(106,116,136,0.3);transition:all 0.2s}
+.guess-btn:active,.guess-btn.picked{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* Pick cards in modal */
+.modal-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.modal-cards .card{width:72px;height:105px}
+
+/* Winner overlay - see redesigned styles in CIRCLE BOARD section */
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInOnly{from{opacity:0}to{opacity:1}}
+.animate-in{animation:fadeIn 0.3s ease}
+
+/* Collection / Rules overlay */
+.overlay-panel{position:fixed;inset:0;background:#161620;z-index:500;display:none;flex-direction:column;overflow:hidden}
+.overlay-panel.show{display:flex}
+.overlay-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(106,116,136,0.2);flex-shrink:0}
+.overlay-header h2{font-family:'Ma Shan Zheng',cursive;font-size:1.4rem;color:var(--gold);margin:0;letter-spacing:1px}
+.overlay-close{background:var(--bg3);border:1px solid rgba(106,116,136,0.3);color:var(--text2);font-size:0.85rem;padding:5px 16px;border-radius:20px;transition:all 0.2s}
+.overlay-close:active{background:rgba(106,116,136,0.2)}
+.overlay-body{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
+
+/* Collection grid */
+.coll-card{display:flex;gap:12px;padding:14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(106,116,136,0.2);background:#1e1e28;transition:all 0.2s}
+.coll-card-icon{width:52px;height:70px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:2px solid transparent;box-shadow:var(--card-shadow)}
+.coll-card-icon .ce{font-size:1.5rem}
+.coll-card-icon .cn{font-size:0.7rem;font-weight:700}
+.coll-card-info{flex:1;min-width:0}
+.coll-card-info .ci-top{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.coll-card-info .ci-name{font-weight:800;font-size:0.95rem;color:var(--text)}
+.coll-card-info .ci-pts{font-size:0.8rem;color:var(--gold2);font-weight:700}
+.coll-card-info .ci-meta{font-size:0.7rem;color:var(--text2);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap}
+.coll-card-info .ci-meta span{background:var(--bg3);padding:2px 6px;border-radius:4px}
+.coll-card-info .ci-desc{font-size:0.78rem;color:var(--text2);line-height:1.4}
+
+/* Rules page */
+.rules-section{margin-bottom:18px}
+.rules-section h3{font-family:'Ma Shan Zheng',cursive;color:var(--gold);font-size:1.15rem;margin-bottom:6px;border-bottom:1px solid rgba(96,104,120,0.3);padding-bottom:4px}
+.rules-section p,.rules-section li{font-size:0.8rem;color:var(--text2);line-height:1.6}
+.rules-section ul,.rules-section ol{padding-left:18px;margin:4px 0}
+.rules-section li{margin-bottom:3px}
+.rules-highlight{color:var(--gold);font-weight:700}
+.rules-card-entry{background:rgba(255,255,255,0.06);border-left:3px solid var(--gold);padding:6px 10px;margin:6px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.5}
+
+/* Lobby buttons row */
+.lobby-btns{display:flex;gap:10px;margin-top:18px;justify-content:center}
+.lobby-btns button{padding:8px 20px;border-radius:20px;font-size:0.82rem;font-weight:600;border:1px solid rgba(106,116,136,0.3);background:var(--bg3);color:var(--text2);touch-action:manipulation;transition:all 0.2s;letter-spacing:0.5px}
+.lobby-btns button:active{background:rgba(106,116,136,0.15);color:var(--text)}
+
+/* Top bar rules button */
+.rules-btn{background:var(--bg3);border:1px solid rgba(106,116,136,0.3);color:var(--text2);font-size:0.72rem;padding:4px 12px;border-radius:12px;flex-shrink:0;margin-left:4px;touch-action:manipulation;transition:all 0.2s}
+.rules-btn:active{background:rgba(106,116,136,0.2)}
+
+/* Surrender button */
+.surrender-btn{background:none;border:1px solid rgba(176,104,104,0.3);color:rgba(176,104,104,0.6);font-size:0.72rem;padding:4px 12px;border-radius:12px;flex-shrink:0;margin-left:4px;touch-action:manipulation;transition:all 0.2s}
+.surrender-btn:active{background:rgba(176,104,104,0.1)}
+
+/* Surrender confirm modal */
+#surrenderModal{position:fixed;inset:0;background:rgba(10,10,14,0.92);z-index:400;display:none;align-items:center;justify-content:center}
+#surrenderModal.show{display:flex}
+.surrender-box{background:var(--bg2);border:1px solid rgba(176,104,104,0.3);border-radius:20px;padding:28px 24px;max-width:300px;width:85%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.5)}
+.surrender-box h3{font-family:'Ma Shan Zheng',cursive;font-size:1.35rem;color:var(--red2);margin-bottom:8px}
+.surrender-box p{font-size:0.82rem;color:var(--text2);margin-bottom:22px}
+.surrender-box .sb-btns{display:flex;gap:12px;justify-content:center}
+.surrender-box .sb-btns button{padding:10px 24px;border-radius:20px;font-size:0.88rem;font-weight:700;touch-action:manipulation}
+.sb-quit{background:linear-gradient(135deg,var(--red),#8a4848);color:#fff;box-shadow:0 2px 10px rgba(176,104,104,0.2)}
+.sb-quit:active{opacity:0.8}
+.sb-stay{background:var(--bg3);color:var(--text);border:1px solid rgba(106,116,136,0.3)}
+.sb-stay:active{background:rgba(106,116,136,0.15)}
+/* Click to continue overlay */
+#clickContinue{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:150;background:transparent;cursor:pointer;touch-action:manipulation}
+#clickContinue.show{display:flex}
+#clickContinue .continue-hint{background:rgba(196,168,130,0.12);color:rgba(232,228,222,0.6);font-size:0.72rem;padding:8px 22px;border-radius:24px;border:1px solid rgba(196,168,130,0.2);animation:hintFade 2s ease infinite alternate;pointer-events:none;letter-spacing:0.5px}
+@keyframes hintFade{from{opacity:0.5}to{opacity:1}}
+
+/* Exile panel overlay */
+#exilePanel{position:fixed;inset:0;background:#161620;z-index:500;display:none;flex-direction:column;overflow:hidden}
+#exilePanel.show{display:flex}
+
+/* ===== SKILL FLOAT ===== */
+.skill-float{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-family:'Ma Shan Zheng',cursive;font-size:1.05rem;color:var(--gold2);text-shadow:0 0 15px rgba(196,168,130,0.5),0 2px 4px rgba(0,0,0,0.7);pointer-events:none;z-index:50;white-space:nowrap;animation:skillFloatUp 1.5s ease forwards;padding:4px 14px;background:rgba(196,168,130,0.06);border-radius:16px;border:1px solid rgba(196,168,130,0.1)}
+@keyframes skillFloatUp{0%{opacity:1;transform:translateX(-50%) translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-60px)}}
+
+/* ===== ROUND ANNOUNCEMENT ===== */
+.round-announce{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:140;background:rgba(18,18,24,0.92);pointer-events:none;animation:roundAnnFade 1.5s ease forwards}
+.round-announce .ra-round{font-family:'Ma Shan Zheng',cursive;font-size:2.6rem;color:var(--gold);text-shadow:0 0 40px rgba(196,168,130,0.4),0 2px 4px rgba(0,0,0,0.5);margin-bottom:8px;animation:raSlideIn 0.4s ease both;letter-spacing:4px}
+.round-announce .ra-starter{font-size:0.9rem;color:var(--text2);animation:raSlideIn 0.4s ease 0.2s both;opacity:0.7}
+@keyframes roundAnnFade{0%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes raSlideIn{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ===== UTILITY BAR ===== */
+.utility-bar{display:flex;align-items:center;padding:5px 12px;background:#1a1a22;border-bottom:1px solid rgba(106,116,136,0.2);gap:6px;flex-shrink:0;font-size:0.75rem;min-height:36px}
+.utility-bar .ub-info{color:var(--text2);margin-right:auto;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.utility-bar .ub-info span{white-space:nowrap}
+.utility-bar .ub-turn{color:var(--gold);font-weight:700;padding:2px 8px;border:1px solid rgba(196,168,130,0.3);border-radius:12px;font-size:0.7rem;background:rgba(196,168,130,0.06)}
+
+/* ===== CIRCLE BOARD ===== */
+.circle-board{flex:1;position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.player-node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:10;transition:all 0.3s}
+.player-node .pn-name{font-size:0.78rem;color:var(--text);font-weight:700;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:2px 8px;border-radius:10px;background:rgba(30,30,38,0.85)}
+.player-node.pn-active .pn-name{color:var(--gold);text-shadow:0 0 8px rgba(196,168,130,0.4);background:rgba(196,168,130,0.08);border:1px solid rgba(196,168,130,0.15)}
+.player-node.pn-eliminated{opacity:0.3}
+.player-node.pn-eliminated .pn-name{text-decoration:line-through}
+.player-node .pn-cards{display:flex;gap:-4px;justify-content:center;margin-top:2px}
+.player-node .pn-card-back{width:15px;height:21px;border-radius:3px;background:linear-gradient(145deg,#32323e,#24242e);border:1px solid rgba(106,116,136,0.4);margin-left:-4px;box-shadow:0 1px 4px rgba(0,0,0,0.4)}
+.player-node .pn-card-back:first-child{margin-left:0}
+.player-node .pn-count{font-size:0.65rem;color:var(--gold2);margin-top:1px;opacity:0.7}
+.player-node.pn-human .pn-name{color:var(--gold);background:rgba(196,168,130,0.06)}
+.player-node .pn-chip-feedback{position:absolute;top:-8px;right:-6px;font-size:0.9rem;animation:floatUp 1.5s ease forwards;pointer-events:none}
+
+/* ===== SPEECH BUBBLES ===== */
+/* AI bubbles: appear BELOW nodes */
+.speech-bubble{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);background:rgba(28,28,36,0.95);border:1px solid rgba(106,116,136,0.3);border-radius:12px;padding:6px 12px;font-size:0.72rem;color:var(--text);white-space:nowrap;pointer-events:none;z-index:50;animation:bubbleIn 0.3s ease;box-shadow:0 4px 16px rgba(0,0,0,0.5);max-width:130px;white-space:normal;text-align:center;line-height:1.35}
+.speech-bubble::after{content:'';position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:rgba(106,116,136,0.3)}
+.speech-bubble.bubble-thinking{border-color:rgba(196,168,130,0.3);background:rgba(28,28,36,0.95)}
+.speech-bubble.bubble-thinking .bubble-dots{display:inline-flex;gap:3px;align-items:center;height:1em}
+.speech-bubble.bubble-thinking .bubble-dots span{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:dotBounce 1.2s ease infinite}
+.speech-bubble.bubble-thinking .bubble-dots span:nth-child(2){animation-delay:0.2s}
+.speech-bubble.bubble-thinking .bubble-dots span:nth-child(3){animation-delay:0.4s}
+.speech-bubble.bubble-thinking::after{border-bottom-color:rgba(196,168,130,0.3)}
+.speech-bubble.bubble-action{border-color:rgba(106,116,136,0.4);background:rgba(28,28,36,0.95)}
+.speech-bubble.bubble-win{border-color:rgba(196,168,130,0.4);background:rgba(30,28,24,0.95);color:var(--gold2)}
+.speech-bubble.bubble-win::after{border-bottom-color:rgba(196,168,130,0.4)}
+.speech-bubble.bubble-lose{border-color:rgba(176,104,104,0.4);background:rgba(28,22,22,0.95);color:var(--red2)}
+.speech-bubble.bubble-lose::after{border-bottom-color:rgba(176,104,104,0.4)}
+.speech-bubble.bubble-tie{border-color:rgba(106,116,136,0.4);background:rgba(28,28,36,0.95);color:var(--purple2)}
+.speech-bubble.bubble-tie::after{border-bottom-color:rgba(106,116,136,0.4)}
+.speech-bubble.bubble-out{animation:bubbleOut 0.3s ease forwards}
+/* Human bubble: show ABOVE hand area (keep original behavior) */
+.pn-human .speech-bubble{top:auto;bottom:calc(100% + 10px)}
+.pn-human .speech-bubble::after{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--purple)}
+.pn-human .speech-bubble.bubble-thinking::after{border-top-color:rgba(176,160,138,0.5)}
+.pn-human .speech-bubble.bubble-win::after{border-top-color:var(--gold)}
+.pn-human .speech-bubble.bubble-lose::after{border-top-color:var(--red)}
+.pn-human .speech-bubble.bubble-tie::after{border-top-color:var(--purple2)}
+@keyframes bubbleIn{from{opacity:0;transform:translateX(-50%) translateY(-4px) scale(0.8)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes bubbleOut{from{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}to{opacity:0;transform:translateX(-50%) translateY(4px) scale(0.8)}}
+@keyframes dotBounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+
+/* ===== HAND AREA ===== */
+.hand-area{flex-shrink:0;padding:8px 8px 16px;display:flex;justify-content:center;align-items:flex-end;min-height:104px;position:relative;overflow:visible;touch-action:manipulation;background:linear-gradient(0deg,rgba(20,20,25,0.97) 0%,transparent 100%);border-top:1px solid rgba(106,116,136,0.1)}
+.hand-area .card{transition:transform 0.2s ease,opacity 0.2s;cursor:pointer;transform-origin:50% 300%}
+.hand-area .card.selected{box-shadow:var(--glow-gold),var(--card-shadow);border-color:var(--gold)}
+/* Collapsed: tight overlapping stack (margin set dynamically in JS) */
+.hand-area.collapsed{overflow:visible}
+.hand-area.collapsed .card{flex-shrink:0}
+.hand-area.collapsed .card:first-child{margin-left:0!important}
+/* Expanded: horizontal scroll, all cards readable */
+.hand-area.expanded{justify-content:center;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;gap:6px;scroll-behavior:smooth;scrollbar-width:none;padding-left:12px;padding-right:12px}
+.hand-area.expanded::-webkit-scrollbar{display:none}
+.hand-area.expanded .card{flex-shrink:0;margin-left:0}
+.hand-area.expanded .card.selected{transform:translateY(-8px)}
+/* Tap hint when collapsed */
+.hand-tap-hint{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:0.65rem;color:rgba(196,168,130,0.45);pointer-events:none;white-space:nowrap;animation:hintFade 2s ease infinite alternate;letter-spacing:0.5px}
+/* Card fly animation */
+.card-flying{position:fixed!important;z-index:600!important;pointer-events:none!important;transition:all 0.45s cubic-bezier(0.25,0.46,0.45,0.94)!important;transform-origin:center center!important}
+.card-flying.fly-to-arena{opacity:0.8}
+/* AI card fly */
+.ai-flying-card{position:fixed;z-index:600;width:50px;height:70px;border-radius:10px;background:linear-gradient(145deg,#32323e,#24242e);border:2px solid rgba(106,116,136,0.4);pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.15);transition:all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);box-shadow:0 4px 16px rgba(0,0,0,0.5)}
+.ai-flying-card::after{content:'?';font-family:'Ma Shan Zheng',cursive}
+
+/* ===== DECK & EXILE PILES ===== */
+.pile-wrap{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:10;pointer-events:auto}
+.pile-wrap.pile-wrap-deck{left:8px;top:50%;transform:translateY(-50%)}
+.pile-wrap.pile-wrap-exile{right:8px;top:50%;transform:translateY(-50%)}
+.pile{width:44px;height:62px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;position:relative;transition:transform 0.2s}
+.pile:active{transform:scale(0.93)}
+.pile-deck{background:linear-gradient(145deg,#32323e,#24242e);border:2px solid rgba(106,116,136,0.4);box-shadow:0 4px 16px rgba(0,0,0,0.5)}
+.pile-deck::before{content:'';position:absolute;inset:5px;border:1px solid rgba(106,116,136,0.15);border-radius:4px}
+.pile-deck::after{content:'?';font-size:1rem;color:rgba(255,255,255,0.15);font-family:'Ma Shan Zheng',cursive}
+.pile-deck .pile-count{position:absolute;bottom:-14px;font-size:0.52rem;color:var(--text2);white-space:nowrap}
+.pile-exile{border:2px dashed rgba(106,116,136,0.3);background:rgba(106,116,136,0.03);border-radius:8px}
+.pile-exile.has-card{border-style:solid}
+.pile-exile .pile-count{position:absolute;bottom:-14px;font-size:0.52rem;color:var(--text2);white-space:nowrap}
+.pile-exile .pile-top-card{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.55rem;text-align:center}
+.pile-exile .pile-top-card .pe-emoji{font-size:0.9rem}
+.pile-exile .pile-top-card .pe-name{font-size:0.48rem;font-weight:700;margin-top:1px;opacity:0.8}
+.pile-label{font-size:0.55rem;color:rgba(144,136,128,0.5);text-align:center;margin-top:3px;letter-spacing:0.5px}
+
+/* ===== LOG SUMMARY ===== */
+.log-summary{flex-shrink:0;padding:6px 14px;background:#1a1a22;border-top:1px solid rgba(106,116,136,0.15);cursor:pointer;touch-action:manipulation;overflow:hidden;max-height:30px}
+.log-summary .ls-text{font-size:0.75rem;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-summary .ls-hint{font-size:0.5rem;color:rgba(150,145,135,0.4);float:right;margin-top:2px}
+
+/* ===== LOG FULLSCREEN ===== */
+#logFullscreen{position:fixed;inset:0;background:rgba(18,18,24,0.98);z-index:500;display:none;flex-direction:column;overflow:hidden}
+#logFullscreen.show{display:flex}
+#logFullscreen .lf-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(106,116,136,0.2);flex-shrink:0}
+#logFullscreen .lf-header h2{font-family:'Ma Shan Zheng',cursive;font-size:1.25rem;color:var(--gold);margin:0;letter-spacing:1px}
+#logFullscreen .lf-close{background:var(--bg3);border:1px solid rgba(106,116,136,0.3);color:var(--text2);font-size:0.85rem;padding:5px 16px;border-radius:20px;touch-action:manipulation;transition:all 0.2s}
+#logFullscreen .lf-close:active{background:rgba(106,116,136,0.2)}
+#logFullscreen .lf-body{flex:1;overflow-y:auto;padding:12px 16px;-webkit-overflow-scrolling:touch}
+
+/* ===== WIN OVERLAY REDESIGN ===== */
+#winOverlay{position:absolute;inset:0;background:rgba(18,18,24,0.97);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:300}
+#winOverlay.show{display:flex}
+.win-orb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#ccc0a8,#b0a08a,transparent);box-shadow:0 0 40px rgba(176,160,138,0.8),0 0 80px rgba(176,160,138,0.4);animation:orbExpand 0.8s ease forwards;position:absolute}
+@keyframes orbExpand{0%{transform:scale(0);opacity:0}50%{transform:scale(4);opacity:1}100%{transform:scale(6);opacity:0.6}}
+@keyframes orbFly{0%{opacity:0.6}100%{opacity:0}}
+.win-title{font-family:'Ma Shan Zheng',cursive;font-size:2.5rem;color:var(--gold);text-shadow:0 0 40px rgba(196,168,130,0.4),0 2px 4px rgba(0,0,0,0.5);opacity:0;animation:winTextIn 0.5s ease 0.8s forwards;letter-spacing:4px}
+.win-subtitle{color:var(--text2);font-size:0.95rem;opacity:0;animation:winTextIn 0.5s ease 1.3s forwards;margin-top:8px}
+.win-continue{color:rgba(232,228,222,0.4);font-size:0.72rem;opacity:0;animation:winTextIn 0.5s ease 1.8s forwards;margin-top:24px;letter-spacing:0.5px}
+.win-stats{opacity:0;margin-top:20px;text-align:center;font-size:0.8rem;color:var(--text2);line-height:1.8}
+.win-stats.show{opacity:1;animation:winTextIn 0.3s ease forwards}
+.win-stats span{color:var(--gold)}
+.win-replay-btn{display:none;background:linear-gradient(135deg,var(--gold),#a08860);color:#111;font-size:0.95rem;font-weight:700;padding:0.7em 2.2em;border-radius:30px;margin-top:18px;touch-action:manipulation;cursor:pointer;border:none;box-shadow:0 4px 20px rgba(196,168,130,0.25);letter-spacing:1px}
+.win-replay-btn.show{display:block;animation:winTextIn 0.3s ease forwards}
+@keyframes winTextIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ub-volume{width:48px;height:3px;-webkit-appearance:none;appearance:none;background:rgba(106,116,136,0.2);border-radius:2px;outline:none;vertical-align:middle;cursor:pointer;margin:0 2px}
+.ub-volume::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--gold);cursor:pointer;border:none;box-shadow:0 0 6px rgba(196,168,130,0.3)}
+.ub-volume::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--gold);cursor:pointer;border:none}
+@media (max-width: 380px) {
+  .card{width:54px;height:76px}
+  .card .card-emoji{font-size:1rem}
+  .card .card-name{font-size:0.55rem}
+  .card .card-pts,.card .card-pts-left{font-size:0.6rem}
+  .arena-card{width:65px;height:94px}
+  .arena.judgment-reveal .arena-card.revealed{width:100px;height:150px}
+  .arena.judgment-reveal .arena-card.revealed .card-emoji{font-size:1.5rem}
+  .arena.judgment-reveal .arena-card.revealed .card-name{font-size:0.7rem}
+  .hand-area{min-height:85px;padding:4px 2px 10px;gap:4px}
+  /* collapsed margin now set dynamically in JS */
+  .action-bar button{padding:9px 16px;font-size:0.88rem;min-height:40px}
+  .utility-bar{font-size:0.7rem;min-height:30px;padding:3px 6px}
+  .player-node .pn-name{font-size:0.7rem;max-width:65px}
+  .player-node .pn-count{font-size:0.6rem}
+  .player-node .pn-card-back{width:13px;height:18px}
+  .lobby-title{font-size:2.4rem}
+  .lobby-field input,.lobby-field select{font-size:0.9rem;padding:0.6em 0.8em}
+  .preview-card{width:130px;height:190px}
+  .preview-card .card-emoji{font-size:2.2rem}
+  .speech-bubble{font-size:0.65rem;padding:4px 8px;max-width:100px}
+  .pile{width:38px;height:52px}
+  .pile-label{font-size:0.5rem}
+  .arena-label{font-size:0.78rem}
+  .phase-tag{font-size:0.62rem;padding:2px 7px}
+}
+
+/* ===== DESKTOP / LARGE SCREEN ===== */
+@media (min-width: 768px) {
+  #game{max-width:520px;margin:0 auto;position:relative;border-left:1px solid rgba(96,104,120,0.2);border-right:1px solid rgba(96,104,120,0.2);box-shadow:0 0 60px rgba(96,104,120,0.1)}
+  #lobby{max-width:520px;margin:0 auto;position:relative}
+  #loadScreen{max-width:520px;margin:0 auto}
+  .card{width:68px;height:98px}
+  .card .card-emoji{font-size:1.4rem}
+  .card .card-name{font-size:0.7rem}
+  .card .card-pts,.card .card-pts-left{font-size:0.75rem}
+  .arena-card{width:85px;height:120px}
+  .arena.judgment-reveal .arena-card.revealed{width:140px;height:200px}
+  .arena.judgment-reveal .arena-card.revealed .card-emoji{font-size:2.2rem}
+  .arena.judgment-reveal .arena-card.revealed .card-name{font-size:1rem}
+  .hand-area{min-height:120px;padding:8px 6px 18px;gap:8px}
+  /* collapsed margin now set dynamically in JS */
+  .action-bar button{padding:12px 26px;font-size:1rem;min-height:48px}
+  .utility-bar{font-size:0.85rem;min-height:38px;padding:5px 10px}
+  .player-node .pn-name{font-size:0.85rem;max-width:90px}
+  .player-node .pn-count{font-size:0.75rem}
+  .player-node .pn-card-back{width:18px;height:24px}
+  .pile{width:52px;height:72px}
+  .pile-label{font-size:0.65rem}
+  .arena-label{font-size:1rem}
+  .phase-tag{font-size:0.8rem;padding:4px 12px}
+  .speech-bubble{font-size:0.85rem;padding:8px 14px;max-width:160px}
+  .preview-card{width:180px;height:260px}
+  .preview-card .card-emoji{font-size:3rem}
+  .preview-card .card-name{font-size:1.1rem}
+  .preview-card .card-desc{font-size:0.85rem}
+  .lobby-title{font-size:3.5rem}
+  .lobby-field input,.lobby-field select{font-size:1.1rem;padding:0.8em 1em}
+  .lobby-field label{font-size:1rem}
+  .start-btn{font-size:1.2rem;padding:14px 56px}
+  .load-title{font-size:4rem}
+  .load-subtitle{font-size:1rem}
+  #loadEnterBtn{font-size:1.5rem;padding:14px 56px}
+  .overlay-title{font-size:1.2rem}
+  .overlay-body{font-size:0.95rem}
+  #winOverlay .win-title{font-size:2.2rem}
+  .bgm-btn{font-size:1.3rem}
+  .rules-btn,.surrender-btn{font-size:0.85rem}
+  .deck-toast{font-size:0.85rem;padding:10px 18px}
+  #logFullscreen .lf-entry{font-size:0.85rem}
+  .tut-box{max-width:400px}
+  .tut-text{font-size:1rem}
+}
+#tutorialOverlay{position:fixed;inset:0;z-index:700;display:none;pointer-events:none}
+#tutorialOverlay.show{display:block;pointer-events:auto}
+.tut-spotlight{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,0.75);transition:all 0.4s ease;pointer-events:none}
+.tut-box{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid rgba(196,168,130,0.3);border-radius:18px;padding:18px 22px;max-width:300px;width:85%;text-align:center;z-index:701;box-shadow:0 8px 40px rgba(0,0,0,0.5),var(--glow-gold)}
+.tut-step{font-size:0.65rem;color:var(--text2);margin-bottom:6px;opacity:0.6}
+.tut-text{font-size:0.88rem;color:var(--text);line-height:1.55;margin-bottom:16px}
+.tut-btns{display:flex;gap:10px;justify-content:center}
+.tut-skip{background:var(--bg3);color:var(--text2);border:1px solid rgba(106,116,136,0.3);padding:8px 20px;border-radius:20px;font-size:0.82rem;cursor:pointer;transition:all 0.2s}
+.tut-next{background:linear-gradient(135deg,var(--gold),#a08860);color:#111;padding:8px 24px;border-radius:20px;font-size:0.82rem;font-weight:700;cursor:pointer;border:none;box-shadow:0 2px 10px rgba(196,168,130,0.2)}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadScreen">
+  <div class="load-bg-glow"></div>
+  <div class="load-bg-glow2"></div>
+  <div class="load-icon">⚖️</div>
+  <div class="load-title">审判日</div>
+  <div class="load-subtitle">JUDGMENT DAY</div>
+  <div class="load-bar-wrap"><div class="load-bar" id="loadBar"></div></div>
+  <div class="load-percent" id="loadPercent">0%</div>
+  <div class="load-tips" id="loadTips"></div>
+  <button id="loadEnterBtn" aria-label="开始游戏">点击屏幕开始</button>
+  <div class="load-version">v1.0</div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby">
+  <div class="lobby-title">审判日</div>
+  <div class="lobby-sub">Judgment Day - 卡牌对决</div>
+  <div class="lobby-field">
+    <label>你的名字</label>
+    <input id="nameInput" type="text" value="玩家" maxlength="8">
+  </div>
+  <div class="lobby-field">
+    <label>AI 对手数量</label>
+    <select id="aiCount">
+      <option value="2">2 (3人局)</option>
+      <option value="3" selected>3 (4人局)</option>
+      <option value="4">4 (5人局)</option>
+    </select>
+  </div>
+  <div class="lobby-field">
+    <label>AI 难度</label>
+    <select id="aiDiff">
+      <option value="easy">简单 - 随机决策</option>
+      <option value="medium" selected>中等 - 基础策略</option>
+      <option value="hard">困难 - 高级对抗</option>
+    </select>
+  </div>
+  <button id="startBtn" aria-label="开始游戏">开始审判</button>
+  <button id="continueBtn" style="display:none;background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;font-size:0.95rem;font-weight:700;padding:0.7em 2em;border-radius:30px;margin-top:0.8em;border:none;cursor:pointer;letter-spacing:1px">继续上次对局</button>
+  <div id="lobbyStats" style="font-size:0.82rem;color:var(--text2);margin-top:12px;text-align:center;line-height:1.6"></div>
+  <div class="lobby-btns">
+    <button id="lobbyCollBtn">📖 图鉴</button>
+    <button id="lobbyRulesBtn">📜 规则</button>
+  </div>
+  <div style="font-size:0.6rem;color:var(--text2);margin-top:12px;text-align:center">游戏内含音效与氛围音乐</div>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div class="utility-bar" id="utilityBar"></div>
+  <div class="circle-board" id="circleBoard">
+    <div class="pile-wrap pile-wrap-deck">
+      <div class="pile pile-deck" id="pileDeck"></div>
+      <div class="pile-label">牌堆</div>
+    </div>
+    <div class="pile-wrap pile-wrap-exile">
+      <div class="pile pile-exile" id="pileExile"></div>
+      <div class="pile-label">流放区</div>
+    </div>
+    <div class="arena" id="arena">
+      <div class="arena-label" id="arenaLabel">等待出牌...</div>
+      <div class="arena-cards" id="arenaCards">
+        <div class="arena-card empty" id="arenaLeft">出牌区</div>
+        <div class="arena-vs" id="arenaVs"></div>
+        <div class="arena-card empty" id="arenaRight">审判区</div>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar" id="actionBar"></div>
+  <div class="hand-area" id="handArea"></div>
+  <div class="log-summary" id="logSummary"><span class="ls-hint">点击展开</span><span class="ls-text" id="logSummaryText">等待游戏开始...</span></div>
+  <div class="log-area" id="logArea"></div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="modalBounty">
+  <div class="modal">
+    <h3>赏金猎人 - 猜测点数</h3>
+    <p style="font-size:0.8rem;color:var(--text2);text-align:center;margin-bottom:12px">猜测对手卡牌的点数 (0-9)</p>
+    <div class="guess-grid" id="guessGrid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalShepherd">
+  <div class="modal">
+    <h3>牧羊人 - 选择保留</h3>
+    <p style="font-size:0.8rem;color:var(--text2);text-align:center;margin-bottom:12px">抽到3张牌，选择1张保留</p>
+    <div class="modal-cards" id="shepherdCards"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn-confirm" id="shepherdConfirm" disabled>确认选择</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalLord">
+  <div class="modal">
+    <h3>领主 - 流放手牌</h3>
+    <p style="font-size:0.8rem;color:var(--text2);text-align:center;margin-bottom:12px">选择1张手牌流放</p>
+    <div class="modal-cards" id="lordCards"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn-confirm" id="lordConfirm" disabled>确认流放</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalDemon">
+  <div class="modal">
+    <h3>恶魔 - 选择赠予</h3>
+    <p style="font-size:0.8rem;color:var(--text2);text-align:center;margin-bottom:12px">选择1张手牌给对手</p>
+    <div class="modal-cards" id="demonCards"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn-confirm" id="demonConfirm" disabled>确认赠予</button></div>
+  </div>
+</div>
+
+<!-- Click to Continue -->
+<div id="clickContinue">
+  <div class="continue-hint">点击屏幕任意处继续</div>
+</div>
+
+<!-- Card Preview -->
+<div id="cardPreview">
+  <div class="preview-card" id="previewCard"></div>
+  <div class="preview-actions" id="previewActions"></div>
+  <div class="preview-hint">点击空白处取消 · 点击按钮操作</div>
+</div>
+
+<!-- Winner -->
+<!-- Surrender Modal -->
+<div id="surrenderModal">
+  <div class="surrender-box">
+    <h3>🏳️ 确定投降？</h3>
+    <p>放弃本局对战，返回主界面</p>
+    <div class="sb-btns">
+      <button class="sb-quit" onclick="confirmSurrender()">退出对局</button>
+      <button class="sb-stay" onclick="closeSurrender()">继续游戏</button>
+    </div>
+  </div>
+</div>
+
+<div id="winOverlay">
+  <div class="win-orb" id="winOrb" style="display:none"></div>
+  <div class="win-title" id="winTitle"></div>
+  <div class="win-subtitle" id="winSub"></div>
+  <div class="win-continue" id="winContinue">点击任意处继续</div>
+  <div class="win-stats" id="winStats"></div>
+  <button class="win-replay-btn" id="replayBtn">再来一局</button>
+</div>
+
+<div id="tutorialOverlay">
+  <div class="tut-spotlight" id="tutSpotlight"></div>
+  <div class="tut-box" id="tutBox">
+    <div class="tut-step" id="tutStep"></div>
+    <div class="tut-text" id="tutText"></div>
+    <div class="tut-btns">
+      <button class="tut-skip" id="tutSkip">跳过教程</button>
+      <button class="tut-next" id="tutNext">下一步</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Fullscreen -->
+<div id="logFullscreen">
+  <div class="lf-header">
+    <h2>战斗日志</h2>
+    <button class="lf-close" id="logFullClose">关闭</button>
+  </div>
+  <div class="lf-body" id="logFullBody"></div>
+</div>
+
+<script>
+// ==================== SOUND EFFECTS (Web Audio API) ====================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  try {
+    if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  } catch(e) {}
+  return !!audioCtx;
+}
+
+function playClick() {
+  try { if(!ensureAudio()) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sine'; o.frequency.value = 800;
+  g.gain.setValueAtTime(0.5, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+  o.start(); o.stop(audioCtx.currentTime + 0.1);
+  } catch(e) {}
+}
+
+function playCardPlay() {
+  try { if(!ensureAudio()) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'triangle'; o.frequency.value = 600;
+  o.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.12);
+  g.gain.setValueAtTime(0.5, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+  o.start(); o.stop(audioCtx.currentTime + 0.18);
+  } catch(e) {}
+}
+
+function playJudgment() {
+  try { if(!ensureAudio()) return;
+  const o1 = audioCtx.createOscillator();
+  const g1 = audioCtx.createGain();
+  o1.connect(g1); g1.connect(audioCtx.destination);
+  o1.type = 'triangle'; o1.frequency.value = 150;
+  g1.gain.setValueAtTime(0.4, audioCtx.currentTime);
+  g1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+  o1.start(); o1.stop(audioCtx.currentTime + 0.5);
+  const o2 = audioCtx.createOscillator();
+  const g2 = audioCtx.createGain();
+  o2.connect(g2); g2.connect(audioCtx.destination);
+  o2.type = 'triangle'; o2.frequency.value = 500;
+  o2.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.3);
+  g2.gain.setValueAtTime(0.2, audioCtx.currentTime);
+  g2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+  o2.start(); o2.stop(audioCtx.currentTime + 0.35);
+  } catch(e) {}
+}
+
+function playWin() {
+  try { if(!ensureAudio()) return;
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((freq, i) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine'; o.frequency.value = freq;
+    const t = audioCtx.currentTime + i * 0.15;
+    g.gain.setValueAtTime(0.45, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o.start(t); o.stop(t + 0.35);
+  });
+  } catch(e) {}
+}
+
+function playLose() {
+  try { if(!ensureAudio()) return;
+  const notes = [400, 350, 300, 200];
+  notes.forEach((freq, i) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sawtooth'; o.frequency.value = freq;
+    const t = audioCtx.currentTime + i * 0.2;
+    g.gain.setValueAtTime(0.35, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    o.start(t); o.stop(t + 0.4);
+  });
+  } catch(e) {}
+}
+
+function playRoundWin() {
+  try { if(!ensureAudio()) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sine'; o.frequency.value = 660;
+  o.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+  g.gain.setValueAtTime(0.5, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+  o.start(); o.stop(audioCtx.currentTime + 0.25);
+  } catch(e) {}
+}
+
+function playRoundLose() {
+  try { if(!ensureAudio()) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sawtooth'; o.frequency.value = 350;
+  o.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.3);
+  g.gain.setValueAtTime(0.4, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+  o.start(); o.stop(audioCtx.currentTime + 0.3);
+  } catch(e) {}
+}
+
+function playFlipSound() {
+  try { if(!ensureAudio()) return;
+  // Simulate card flipping: short noise burst + tonal snap
+  const bufLen = audioCtx.sampleRate * 0.08;
+  const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) {
+    const env = Math.exp(-i / (bufLen * 0.15));
+    data[i] = (Math.random() * 2 - 1) * env;
+  }
+  const n = audioCtx.createBufferSource();
+  n.buffer = buf;
+  const bpf = audioCtx.createBiquadFilter();
+  bpf.type = 'bandpass'; bpf.frequency.value = 3500; bpf.Q.value = 1.5;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.6, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+  n.connect(bpf); bpf.connect(g); g.connect(audioCtx.destination);
+  n.start(); n.stop(audioCtx.currentTime + 0.1);
+  // Add a subtle "thwip" tone
+  const o = audioCtx.createOscillator();
+  const og = audioCtx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(2000, audioCtx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.06);
+  og.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  og.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+  o.connect(og); og.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + 0.08);
+  } catch(e) {}
+}
+
+// ==================== CARD DEFINITIONS ====================
+function addTap(el, handler) {
+  var handled = false;
+  el.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    if (handled) return;
+    handled = true;
+    handler(e);
+    setTimeout(function() { handled = false; }, 300);
+  }, { passive: false });
+  el.addEventListener('click', function(e) {
+    if (handled) { handled = false; return; }
+    handler(e);
+  });
+}
+
+const CARD_DEFS = [
+  {id:'walkingdead',name:'行尸走肉',emoji:'🚶',pts:0,count:1,desc:'对手必须将此牌加入手牌'},
+  {id:'prisoner',name:'囚犯',emoji:'⛓️',pts:2,count:2,desc:'被流放时所有人抽1牌'},
+  {id:'thief',name:'小偷',emoji:'🦝',pts:2,count:2,desc:'暗中偷走对手的牌（不翻开），小偷被流放。优先级最高，但流氓可无效化'},
+  {id:'coward',name:'胆小鬼',emoji:'😰',pts:2,count:3,desc:'对手点数>5时，胆小鬼获胜'},
+  {id:'performer',name:'表演家',emoji:'🎭',pts:2,count:3,desc:'复制对手技能，优先级更高'},
+  {id:'shepherd',name:'牧羊人',emoji:'🐑',pts:3,count:3,desc:'输时抽3选1，流放其余2'},
+  {id:'rogue',name:'流氓',emoji:'🃏',pts:3,count:3,desc:'无效化对手技能'},
+  {id:'mercenary',name:'佣兵',emoji:'⚔️',pts:4,count:4,desc:'对手点数>5时，输了不罚牌'},
+  {id:'soldier',name:'士兵',emoji:'🛡️',pts:5,count:5,desc:'同5点时手牌少者胜'},
+  {id:'zombie',name:'僵尸',emoji:'🧟',pts:5,count:2,desc:'在手时不能出点数≤3的牌'},
+  {id:'medusa',name:'美杜莎',emoji:'🐍',pts:6,count:2,desc:'进入审判时所有人抽1牌'},
+  {id:'nightwatch',name:'守夜人',emoji:'🌙',pts:6,count:3,desc:'出此牌的人本轮不抽牌'},
+  {id:'lord',name:'领主',emoji:'👑',pts:6,count:2,desc:'赢时可额外流放1张手牌'},
+  {id:'bountyhunter',name:'赏金猎人',emoji:'🎯',pts:6,count:3,desc:'猜对手点数，猜中直接赢'},
+  {id:'demon',name:'恶魔',emoji:'👿',pts:7,count:2,desc:'赢时对手从你手中拿1牌(你选)'},
+];
+
+const AI_PERSONALITIES = [
+  { name: '炎武', style: 'aggressive', emoji: '🔥', judgeBias: 0.85, highCardBias: 0.8, skillBias: 0.2, taunt: '来战吧！', winLine: '不堪一击！', loseLine: '可恶...', skipLine: '哼，算你走运' },
+  { name: '玄盾', style: 'defensive', emoji: '🛡️', judgeBias: 0.3, highCardBias: 0.3, skillBias: 0.3, taunt: '稳住...', winLine: '防守即胜利', loseLine: '失算了...', skipLine: '静观其变' },
+  { name: '骰灵', style: 'gambler', emoji: '🎲', judgeBias: 0.6, highCardBias: 0.5, skillBias: 0.4, taunt: '赌一把！', winLine: '哈哈运气！', loseLine: '再来！', skipLine: '这把不赌' },
+  { name: '影刃', style: 'assassin', emoji: '🗡️', judgeBias: 0.55, highCardBias: 0.45, skillBias: 0.7, taunt: '找到破绽了', winLine: '一击必杀', loseLine: '被发现了...', skipLine: '潜伏中...' },
+  { name: '诡面', style: 'trickster', emoji: '🎭', judgeBias: 0.65, highCardBias: 0.35, skillBias: 0.8, taunt: '看好了...', winLine: '计划通！', loseLine: '演砸了...', skipLine: '且慢...' },
+  { name: '铁壁', style: 'tactician', emoji: '🧠', judgeBias: 0.5, highCardBias: 0.6, skillBias: 0.5, taunt: '已算好了', winLine: '意料之中', loseLine: '变数太多...', skipLine: '不急' },
+  { name: '狂鲨', style: 'berserker', emoji: '🦈', judgeBias: 0.9, highCardBias: 0.9, skillBias: 0.15, taunt: '冲啊！', winLine: '碾碎一切！', loseLine: '还不够...', skipLine: '蓄力中...' },
+  { name: '幽蝶', style: 'opportunist', emoji: '🦋', judgeBias: 0.45, highCardBias: 0.4, skillBias: 0.6, taunt: '时机到了', winLine: '轻松~', loseLine: '下次吧...', skipLine: '再等等' },
+];
+
+function pickAIPersonalities(count) {
+  var pool = AI_PERSONALITIES.slice();
+  shuffle(pool);
+  var picked = [];
+  var styleCounts = {};
+  for (var i = 0; i < pool.length && picked.length < count; i++) {
+    var p = pool[i];
+    var sc = styleCounts[p.style] || 0;
+    if (sc < 2) {
+      picked.push(p);
+      styleCounts[p.style] = sc + 1;
+    }
+  }
+  // If not enough (shouldn't happen with 8 personalities and max 4 AI), fill from pool
+  while (picked.length < count) {
+    picked.push(pool[picked.length % pool.length]);
+  }
+  return picked;
+}
+
+const PTS_COLORS = {'0':'#666','2':'#7a8ea0','3':'#7a9a80','4':'#a09878','5':'#a08070','6':'#8a7a90','7':'#a07078'};
+const BG_COLORS = {'0':'linear-gradient(180deg,#1e1e1e,#151515)','2':'linear-gradient(180deg,#181c22,#12161a)','3':'linear-gradient(180deg,#181e1a,#121816)','4':'linear-gradient(180deg,#1e1c18,#181614)','5':'linear-gradient(180deg,#201a18,#1a1614)','6':'linear-gradient(180deg,#1c1a20,#16141a)','7':'linear-gradient(180deg,#201a1c,#1a1416)'};
+
+function getCardDef(cardId) {
+  return CARD_DEFS.find(d => d.id === cardId);
+}
+
+// ==================== GAME STATE ====================
+let G = {}; // game state
+
+function initGame(playerName, aiCount, difficulty) {
+  // Build deck
+  let deck = [];
+  let uid = 0;
+  for (const def of CARD_DEFS) {
+    for (let i = 0; i < def.count; i++) {
+      deck.push({ uid: uid++, id: def.id, pts: def.pts });
+    }
+  }
+  shuffle(deck);
+
+  const totalPlayers = 1 + aiCount;
+  let players = [];
+  players.push({ idx: 0, name: playerName, isHuman: true, hand: [], eliminated: false });
+  const aiPersonalities = pickAIPersonalities(aiCount);
+  for (let i = 0; i < aiCount; i++) {
+    const p = aiPersonalities[i];
+    players.push({ idx: i + 1, name: p.name, personality: p, isHuman: false, hand: [], eliminated: false });
+  }
+
+  // Deal 4 cards each
+  for (let i = 0; i < 4; i++) {
+    for (const p of players) {
+      if (deck.length > 0) p.hand.push(deck.pop());
+    }
+  }
+
+  G = {
+    players,
+    deck,
+    exile: [],
+    difficulty,
+    activePlayer: 0,
+    phase: 'play', // play, judge-round, resolve, gameover
+    playedCard: null, // {card, playerIdx}
+    judgingOrder: [], // players who can judge (clockwise from active)
+    judgingIdx: 0, // current index in judgingOrder
+    judgeCard: null, // {card, playerIdx}
+    roundSkips: 0,
+    awaitingHuman: false,
+    selectedCardUid: null,
+    log: [],
+    turnCount: 0,
+    _clickCallback: null,
+    _skipNextClick: false,
+    _bountyResults: null,
+    _handExpanded: false,
+    _flipGeneration: 0,
+    stats: { cardsPlayed: 0, roundsPlayed: 0, aiCount: aiCount, difficulty: difficulty },
+  };
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function saveGame() {
+  try {
+    var state = {
+      players: G.players.map(function(p) {
+        return { idx: p.idx, name: p.name, isHuman: p.isHuman, hand: p.hand, eliminated: p.eliminated, personality: p.personality || null };
+      }),
+      deck: G.deck,
+      exile: G.exile,
+      difficulty: G.difficulty,
+      activePlayer: G.activePlayer,
+      phase: G.phase,
+      turnCount: G.turnCount,
+      stats: G.stats,
+      log: G.log.slice(-30),
+    };
+    localStorage.setItem('jd_save', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function loadSavedGame() {
+  try {
+    var raw = localStorage.getItem('jd_save');
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch(e) { return null; }
+}
+
+function clearSave() {
+  try { localStorage.removeItem('jd_save'); } catch(e) {}
+}
+
+function recordGameResult(isWin) {
+  try {
+    var stats = JSON.parse(localStorage.getItem('jd_stats') || '{"played":0,"wins":0,"losses":0}');
+    stats.played++;
+    if (isWin) stats.wins++; else stats.losses++;
+    localStorage.setItem('jd_stats', JSON.stringify(stats));
+  } catch(e) {}
+}
+
+function getGameStats() {
+  try { return JSON.parse(localStorage.getItem('jd_stats') || '{"played":0,"wins":0,"losses":0}'); }
+  catch(e) { return {played:0, wins:0, losses:0}; }
+}
+
+function updateLobbyStats() {
+  var s = getGameStats();
+  var el = document.getElementById('lobbyStats');
+  if (el) {
+    var rate = s.played > 0 ? ((s.wins / s.played) * 100).toFixed(0) : 0;
+    el.innerHTML = '战绩：' + s.played + '局 | <span style="color:var(--gold)">胜' + s.wins + '</span> | 负' + s.losses + ' | 胜率' + rate + '%';
+  }
+}
+
+// ==================== UTILITY ====================
+function alivePlayers() { return G.players.filter(p => !p.eliminated); }
+function aliveCount() { return alivePlayers().length; }
+function nextAlive(idx) {
+  let n = (idx + 1) % G.players.length;
+  let safety = 0;
+  while (G.players[n].eliminated && safety < 10) { n = (n + 1) % G.players.length; safety++; }
+  return n;
+}
+function recycleDeck() {
+  if (G.deck.length === 0 && G.exile.length > 0) {
+    G.deck = G.exile.slice();
+    G.exile = [];
+    shuffle(G.deck);
+    addLog('<span class="hl">牌堆耗尽！流放区的牌已重新洗入牌堆（' + G.deck.length + '张）</span>');
+  }
+}
+function drawCards(playerIdx, count) {
+  const p = G.players[playerIdx];
+  let drawn = [];
+  for (let i = 0; i < count; i++) {
+    if (G.deck.length === 0) recycleDeck();
+    if (G.deck.length === 0) { addLog('<span class="red">牌堆与流放区均已耗尽，无法抽牌</span>'); break; }
+    const c = G.deck.pop();
+    p.hand.push(c);
+    drawn.push(c);
+    animateDrawCard(playerIdx);
+  }
+  return drawn;
+}
+function drawCardsNoBind(count) {
+  let drawn = [];
+  for (let i = 0; i < count; i++) {
+    if (G.deck.length === 0) recycleDeck();
+    if (G.deck.length === 0) break;
+    drawn.push(G.deck.pop());
+  }
+  return drawn;
+}
+function removeFromHand(playerIdx, cardUid) {
+  const p = G.players[playerIdx];
+  const i = p.hand.findIndex(c => c.uid === cardUid);
+  if (i >= 0) return p.hand.splice(i, 1)[0];
+  return null;
+}
+function exileCard(card, sourceEl) {
+  if (card) G.exile.push(card);
+  animateToExile(sourceEl);
+}
+function addLog(msg) {
+  G.log.push(msg);
+  renderLog();
+}
+function pn(idx) { return '<span class="hl">' + G.players[idx].name + '</span>'; }
+
+function getPlayableCards(playerIdx, isJudgment) {
+  const p = G.players[playerIdx];
+  const hasZombie = p.hand.some(c => c.id === 'zombie');
+  if (!hasZombie) return p.hand.slice();
+  return p.hand.filter(c => c.pts > 3 || c.id === 'zombie');
+}
+
+function checkWin() {
+  for (const p of G.players) {
+    if (!p.eliminated && p.hand.length === 0) {
+      G.phase = 'gameover';
+      showWinner(p);
+      return true;
+    }
+  }
+  // Also check if only one player not eliminated
+  const alive = alivePlayers();
+  if (alive.length <= 1 && alive.length > 0) {
+    G.phase = 'gameover';
+    showWinner(alive[0]);
+    return true;
+  }
+  return false;
+}
+
+// ==================== CORE GAME LOOP ====================
+function startTurn() {
+  if (G.phase === 'gameover') return;
+  clearJudgmentEffects();
+  G.turnCount++;
+  G.stats.roundsPlayed = G.turnCount;
+  G.playedCard = null;
+  G.judgeCard = null;
+  G.roundSkips = 0;
+  G.selectedCardUid = null;
+
+  const p = G.players[G.activePlayer];
+  if (p.eliminated || p.hand.length === 0) {
+    if (checkWin()) return;
+    G.activePlayer = nextAlive(G.activePlayer);
+    setTimeout(startTurn, 800);
+    return;
+  }
+
+  G.phase = 'play';
+  addLog(`--- 第${G.turnCount}轮: ${pn(G.activePlayer)} 的回合 ---`);
+
+  // Show round announcement
+  showRoundAnnounce(G.turnCount, G.players[G.activePlayer].name);
+
+  setTimeout(function() {
+    clearAllBubbles();
+    showThinkingBubble(G.activePlayer);
+    if (p.isHuman) {
+      G.awaitingHuman = true;
+      renderAll();
+    } else {
+      renderAll();
+      G._skipNextClick = true; // AI opening play doesn't need click-to-continue
+      aiDelay(() => aiPlayCard(G.activePlayer));
+    }
+  }, 1500);
+  saveGame();
+}
+
+function humanPlayCard(cardUid) {
+  if (!G.awaitingHuman || G.phase !== 'play') return;
+  // Zombie restriction check
+  const playable = getPlayableCards(0, false);
+  if (!playable.find(c => c.uid === cardUid)) return;
+  playCardPlay();
+  const p = G.players[0];
+  const card = removeFromHand(0, cardUid);
+  if (!card) return;
+  G.stats.cardsPlayed++;
+  G.awaitingHuman = false;
+  G._skipNextClick = true;
+  G._handExpanded = false;
+  G.playedCard = { card, playerIdx: 0 };
+  G.phase = 'judge-round';
+  clearBubble(0);
+  showActionBubble(0, '出了一张牌', 'bubble-action', 4000);
+  addLog(`${pn(0)} 出了一张牌（面朝下）`);
+  // Animate card to arena, then start judge round
+  animateCardToArena(0, false, () => {
+    startJudgeRound();
+  });
+}
+
+function aiPlayCard(idx) {
+  const p = G.players[idx];
+  const playable = getPlayableCards(idx, false);
+  if (playable.length === 0) {
+    G.activePlayer = nextAlive(idx);
+    startTurn();
+    return;
+  }
+  const card = aiChoosePlay(idx, playable);
+  removeFromHand(idx, card.uid);
+  G.stats.cardsPlayed++;
+  G.playedCard = { card, playerIdx: idx };
+  G.phase = 'judge-round';
+  addLog(`${pn(idx)} 出了一张牌（面朝下）`);
+  clearBubble(idx);
+  var _aiPers = G.players[idx].personality;
+  showActionBubble(idx, _aiPers ? _aiPers.taunt : '出了一张牌', 'bubble-action', 4000);
+  G._skipNextClick = true;
+  animateCardToArena(idx, false, () => {
+    startJudgeRound();
+  });
+}
+
+// ==================== JUDGMENT ROUND ====================
+function startJudgeRound() {
+  // Build clockwise order of other alive players
+  G.judgingOrder = [];
+  let cur = nextAlive(G.playedCard.playerIdx);
+  while (cur !== G.playedCard.playerIdx) {
+    if (G.players[cur].hand.length > 0) {
+      G.judgingOrder.push(cur);
+    }
+    cur = nextAlive(cur);
+  }
+  G.judgingIdx = 0;
+  G.roundSkips = 0;
+  G._aiSkipNames = [];
+  renderAll();
+  processNextJudger();
+}
+
+function processNextJudger() {
+  if (G.phase === 'gameover') return;
+  if (G.judgingIdx >= G.judgingOrder.length) {
+    // All skipped — show merged skip message if AI skips happened
+    if (G._aiSkipNames && G._aiSkipNames.length > 0) {
+      addLog(G._aiSkipNames.join('、') + ' 选择跳过');
+      G._aiSkipNames = [];
+    }
+    clearAllBubbles();
+    allSkipped();
+    return;
+  }
+  const jIdx = G.judgingOrder[G.judgingIdx];
+  const jp = G.players[jIdx];
+
+  clearAllBubbles();
+  showThinkingBubble(jIdx);
+
+  if (jp.isHuman) {
+    // Flush any pending AI skip messages before human turn
+    if (G._aiSkipNames && G._aiSkipNames.length > 0) {
+      addLog(G._aiSkipNames.join('、') + ' 选择跳过');
+      G._aiSkipNames = [];
+    }
+    G.awaitingHuman = true;
+    renderAll();
+  } else {
+    renderAll();
+    aiDelay(() => aiDecideJudge(jIdx));
+  }
+}
+
+function humanSkip() {
+  if (!G.awaitingHuman) return;
+  playClick();
+  G.awaitingHuman = false;
+  clearBubble(0);
+  showActionBubble(0, '跳过', 'bubble-action', 3500);
+  addLog(`${pn(0)} 选择跳过`);
+  G.roundSkips++;
+  G.judgingIdx++;
+  processNextJudger();
+}
+
+function humanJudge(cardUid) {
+  if (!G.awaitingHuman) return;
+  playJudgment();
+  const card = removeFromHand(0, cardUid);
+  if (!card) return;
+  G.stats.cardsPlayed++;
+  G.awaitingHuman = false;
+  G._handExpanded = false;
+  G.judgeCard = { card, playerIdx: 0 };
+  clearBubble(0);
+  showActionBubble(0, '发起审判！', 'bubble-action', 4500);
+  addLog(`${pn(0)} 发起审判！出了 ${getCardDef(card.id).emoji}${getCardDef(card.id).name}`);
+  animateCardToArena(0, true, () => {
+    resolveJudgment();
+  });
+}
+
+function aiDecideJudge(idx) {
+  const p = G.players[idx];
+  const willJudge = aiWillJudge(idx);
+  if (!willJudge) {
+    clearBubble(idx);
+    var _skipPers = G.players[idx].personality;
+    showActionBubble(idx, _skipPers ? _skipPers.skipLine : '跳过', 'bubble-action', 3500);
+    // Collect AI skip names for merged log message
+    if (!G._aiSkipNames) G._aiSkipNames = [];
+    G._aiSkipNames.push(G.players[idx].name);
+    G.roundSkips++;
+    G.judgingIdx++;
+    // Brief pause after AI skips, then continue
+    // Auto-advance if next judger is also AI (no click needed for consecutive AI skips)
+    var nextJIdx = G.judgingIdx < G.judgingOrder.length ? G.judgingOrder[G.judgingIdx] : -1;
+    var nextIsAI = nextJIdx >= 0 && !G.players[nextJIdx].isHuman;
+    if (nextIsAI) {
+      G._skipNextClick = true;
+    }
+    aiDelay(() => processNextJudger());
+    return;
+  }
+  const playable = getPlayableCards(idx, true);
+  const card = aiChooseJudge(idx, playable);
+  removeFromHand(idx, card.uid);
+  G.stats.cardsPlayed++;
+  G.judgeCard = { card, playerIdx: idx };
+  clearBubble(idx);
+  const jDef = getCardDef(card.id);
+  var _judgePers = G.players[idx].personality;
+  showActionBubble(idx, _judgePers ? _judgePers.taunt : '发起审判！', 'bubble-action', 4500);
+  addLog(`${pn(idx)} 发起审判！出了 ${jDef.emoji}${jDef.name}`);
+  playJudgment();
+  animateCardToArena(idx, true, () => {
+    resolveJudgment();
+  });
+}
+
+// ==================== ALL SKIPPED ====================
+function allSkipped() {
+  const pc = G.playedCard.card;
+  const def = getCardDef(pc.id);
+  clearAllBubbles();
+  showActionBubble(G.playedCard.playerIdx, def.emoji + ' 被流放', 'bubble-action', 4500);
+  addLog(`所有人跳过，${def.emoji}${def.name} 被流放`);
+
+  // Reveal the played card briefly
+  renderArenaRevealed(G.playedCard, null);
+
+  exileCard(pc);
+
+  // Prisoner: all draw 1
+  if (pc.id === 'prisoner') {
+    addLog(`<span class="red">囚犯效果：所有人各抽1张牌</span>`);
+    for (const p of G.players) {
+      if (!p.eliminated && p.hand.length >= 0) {
+        drawCards(p.idx, 1);
+      }
+    }
+  }
+
+  if (checkWin()) return;
+
+  // Same player starts next round — show click-to-continue
+  setTimeout(() => {
+    animateArenaToExile();
+    renderAll();
+    showClickContinue(() => {
+      setTimeout(startTurn, 400);
+    });
+  }, 1200);
+}
+
+// ==================== RESOLVE JUDGMENT ====================
+function preComputeSkills() {
+  const attacker = G.playedCard;
+  const defender = G.judgeCard;
+  const aDef = getCardDef(attacker.card.id);
+  const dDef = getCardDef(defender.card.id);
+  let aSkill = aDef.id;
+  let dSkill = dDef.id;
+  let aSkillActive = true;
+  let dSkillActive = true;
+
+  if (aSkill === 'rogue' && dSkill === 'performer') {
+    aSkillActive = false; dSkillActive = false;
+  } else if (aSkill === 'performer' && dSkill === 'rogue') {
+    aSkillActive = false; dSkillActive = false;
+  } else {
+    if (aSkill === 'rogue') dSkillActive = false;
+    if (dSkill === 'rogue') aSkillActive = false;
+    if (aSkill === 'performer' && dSkill === 'performer' && aSkillActive && dSkillActive) {
+      aSkillActive = false; dSkillActive = false;
+    } else {
+      if (aSkill === 'performer' && aSkillActive) aSkill = dSkill;
+      if (dSkill === 'performer' && dSkillActive) dSkill = aSkill;
+    }
+  }
+  return { aSkill, dSkill, aSkillActive, dSkillActive };
+}
+
+function resolveJudgment() {
+  renderAll(); // shows both cards face-down with VS
+
+  // Pre-compute skills to check for thief/bounty hunter BEFORE flip
+  const skills = preComputeSkills();
+
+  // Thief has highest priority (except vs Rogue which nullifies it)
+  // Thief steals opponent's card face-down — no flip, no Medusa trigger
+  const thiefA = (skills.aSkill === 'thief' && skills.aSkillActive);
+  const thiefD = (skills.dSkill === 'thief' && skills.dSkillActive);
+
+  if (thiefA || thiefD) {
+    setTimeout(() => doThiefSteal(thiefA, thiefD), 1000);
+    return;
+  }
+
+  const bountyA = (skills.aSkill === 'bountyhunter' && skills.aSkillActive);
+  const bountyD = (skills.dSkill === 'bountyhunter' && skills.dSkillActive);
+
+  if (bountyA || bountyD) {
+    // Bounty hunter: guess while cards are face-down
+    setTimeout(() => {
+      doBountyPhaseBeforeFlip(skills, bountyA, bountyD);
+    }, 800);
+  } else {
+    // No bounty: normal flip
+    setTimeout(() => doCardFlip(), 1200);
+  }
+}
+
+// Thief steals opponent's card face-down. No flip, no Medusa.
+function doThiefSteal(thiefA, thiefD) {
+  const attacker = G.playedCard;
+  const defender = G.judgeCard;
+  const aDef = getCardDef(attacker.card.id);
+  const dDef = getCardDef(defender.card.id);
+
+  // Night Watch tracking (thief still counts)
+  let nightWatchPlayers = [];
+  if (attacker.card.id === 'nightwatch') nightWatchPlayers.push(attacker.playerIdx);
+  if (defender.card.id === 'nightwatch') nightWatchPlayers.push(defender.playerIdx);
+
+  if (thiefA) {
+    // Attacker is thief (or performer-copy-thief): steal defender's card face-down
+    showSkillFloat('小偷：暗中偷取！');
+    addLog(`${pn(attacker.playerIdx)} 的小偷暗中偷走了对手的牌（未翻开）`);
+    G.players[attacker.playerIdx].hand.push(defender.card);
+    exileCard(attacker.card);
+    finishRound(defender.playerIdx, nightWatchPlayers);
+    return;
+  }
+  if (thiefD) {
+    // Defender is thief: steal attacker's card face-down
+    showSkillFloat('小偷：暗中偷取！');
+    addLog(`${pn(defender.playerIdx)} 的小偷暗中偷走了对手的牌（未翻开）`);
+    G.players[defender.playerIdx].hand.push(attacker.card);
+    exileCard(defender.card);
+    finishRound(defender.playerIdx, nightWatchPlayers);
+    return;
+  }
+}
+
+function doBountyPhaseBeforeFlip(skills, bountyA, bountyD) {
+  const attacker = G.playedCard;
+  const defender = G.judgeCard;
+
+  if (bountyA && bountyD) {
+    // Both BH: defender guesses first
+    doBountyGuess(defender.playerIdx, attacker.card.pts, attacker.playerIdx, (dWin) => {
+      G._bountyResults = { dWin, aWin: false };
+      if (dWin) {
+        // Defender guessed right, flip then resolve
+        doCardFlip();
+      } else {
+        // Defender missed, attacker guesses
+        doBountyGuess(attacker.playerIdx, defender.card.pts, defender.playerIdx, (aWin) => {
+          G._bountyResults.aWin = aWin;
+          doCardFlip();
+        });
+      }
+    });
+  } else if (bountyA) {
+    doBountyGuess(attacker.playerIdx, defender.card.pts, defender.playerIdx, (win) => {
+      G._bountyResults = { aWin: win, dWin: false };
+      doCardFlip();
+    });
+  } else if (bountyD) {
+    doBountyGuess(defender.playerIdx, attacker.card.pts, attacker.playerIdx, (win) => {
+      G._bountyResults = { aWin: false, dWin: win };
+      doCardFlip();
+    });
+  }
+}
+
+function doCardFlip() {
+  const gen = ++G._flipGeneration;
+  const attacker = G.playedCard;
+  const defender = G.judgeCard;
+  const aDef = getCardDef(attacker.card.id);
+  const dDef = getCardDef(defender.card.id);
+  const left = document.getElementById('arenaLeft');
+  const right = document.getElementById('arenaRight');
+  const label = document.getElementById('arenaLabel');
+
+  label.textContent = '翻牌！';
+
+  // Set up flip containers with face content inside
+  function setupFlip(el, def) {
+    var ptsColors = PTS_COLORS;
+    var bgColors = BG_COLORS;
+    el.className = 'arena-card flipping';
+    el.style.borderColor = ptsColors[def.pts];
+    el.innerHTML = `<div class="flip-inner"><div class="flip-back"></div><div class="flip-face" style="background:${bgColors[def.pts]}"><span class="card-emoji">${def.emoji}</span><span class="card-name">${def.name}</span><span class="card-pts">${def.pts}点</span></div></div>`;
+  }
+
+  setupFlip(left, aDef);
+  setupFlip(right, dDef);
+
+  // Play flip sound
+  playFlipSound();
+  // Slight delay for second card flip
+  setTimeout(() => playFlipSound(), 150);
+
+  // Phase 2: After flip completes → enlarge cards with skill descriptions
+  setTimeout(() => {
+    if (G.phase === 'gameover' || G._flipGeneration !== gen) return;
+    addLog(`翻开: ${aDef.emoji}${aDef.name}(${aDef.pts}点) vs ${dDef.emoji}${dDef.name}(${dDef.pts}点)`);
+    renderArenaRevealed(attacker, defender);
+
+    // Phase 3: After showing enlarged cards → resolve winner/effects
+    setTimeout(() => {
+      if (G.phase === 'gameover' || G._flipGeneration !== gen) return;
+      resolveJudgmentInner();
+    }, 1500);
+  }, 800);
+}
+
+function resolveJudgmentInner() {
+  G._lastExplanation = '';
+  const attacker = G.playedCard; // original player
+  const defender = G.judgeCard; // judgment initiator
+  const aDef = getCardDef(attacker.card.id);
+  const dDef = getCardDef(defender.card.id);
+
+  // Cards are already revealed and enlarged by doCardFlip
+  // Now resolve skills and determine winner
+
+  // Medusa: when entering judgment, ALL draw 1
+  let medusaTriggered = false;
+  if (attacker.card.id === 'medusa' || defender.card.id === 'medusa') {
+    showSkillFloat('美杜莎：所有人抽牌');
+    addLog(`<span class="red">美杜莎效果：所有人各抽1张牌</span>`);
+    for (const p of G.players) {
+      if (!p.eliminated) drawCards(p.idx, 1);
+    }
+    medusaTriggered = true;
+  }
+
+  // Night Watch tracking — only PHYSICAL nightwatch card counts, NOT performer copy
+  // (守夜人"不抽牌"是卡牌本身属性，表演家复制技能不获得此效果)
+  let nightWatchPlayers = [];
+  if (attacker.card.id === 'nightwatch') nightWatchPlayers.push(attacker.playerIdx);
+  if (defender.card.id === 'nightwatch') nightWatchPlayers.push(defender.playerIdx);
+
+  // Determine skills
+  let aSkill = aDef.id;
+  let dSkill = dDef.id;
+
+  // Rogue nullifies opponent
+  // Performer copies opponent skill
+  // Performer vs Rogue: both nullified
+  let aSkillActive = true;
+  let dSkillActive = true;
+
+  if (aSkill === 'rogue' && dSkill === 'performer') {
+    // Performer copies rogue -> both nullified
+    addLog('表演家 vs 流氓 → 双方技能无效化');
+    aSkillActive = false;
+    dSkillActive = false;
+  } else if (aSkill === 'performer' && dSkill === 'rogue') {
+    addLog('表演家 vs 流氓 → 双方技能无效化');
+    aSkillActive = false;
+    dSkillActive = false;
+  } else {
+    if (aSkill === 'rogue') {
+      showSkillFloat('流氓：无效化技能');
+      addLog(`流氓无效化对手技能`);
+      dSkillActive = false;
+    }
+    if (dSkill === 'rogue') {
+      showSkillFloat('流氓：无效化技能');
+      addLog(`流氓无效化对手技能`);
+      aSkillActive = false;
+    }
+    // Performer copies (with higher priority means it resolves as if it had the skill)
+    // NOTE: Performer copies combat skills only, NOT nightwatch's "no draw" passive
+    if (aSkill === 'performer' && dSkill === 'performer' && aSkillActive && dSkillActive) {
+      addLog('表演家 vs 表演家 → 双方技能无效，按点数比较');
+      aSkillActive = false;
+      dSkillActive = false;
+    } else {
+      if (aSkill === 'performer' && aSkillActive) {
+        showSkillFloat('表演家复制技能');
+        addLog(`表演家复制了 ${dDef.name} 的技能`);
+        aSkill = dSkill;
+      }
+      if (dSkill === 'performer' && dSkillActive) {
+        showSkillFloat('表演家复制技能');
+        addLog(`表演家复制了 ${aDef.name} 的技能`);
+        dSkill = aSkill;
+      }
+    }
+  }
+
+  // Walking Dead: opponent takes this card into hand. No penalties.
+  // Only the actual Walking Dead card triggers (not performer copy, since it's about the physical card)
+  if (attacker.card.id === 'walkingdead') {
+    showSkillFloat('行尸走肉：寄生');
+    addLog(`行尸走肉：${pn(defender.playerIdx)} 必须将此牌加入手牌`);
+    G.players[defender.playerIdx].hand.push(attacker.card);
+    exileCard(defender.card);
+    finishRound(defender.playerIdx, nightWatchPlayers);
+    return;
+  }
+  if (defender.card.id === 'walkingdead') {
+    showSkillFloat('行尸走肉：寄生');
+    addLog(`行尸走肉：${pn(attacker.playerIdx)} 必须将此牌加入手牌`);
+    G.players[attacker.playerIdx].hand.push(defender.card);
+    exileCard(attacker.card);
+    finishRound(defender.playerIdx, nightWatchPlayers);
+    return;
+  }
+
+  // Thief is now handled BEFORE card flip (in doThiefSteal), so skip here.
+  // If we somehow reach here with thief active, it means rogue nullified it — proceed normally.
+
+  // Bounty Hunter: use pre-computed results if available
+  let bountyA = (aSkill === 'bountyhunter' && aSkillActive);
+  let bountyD = (dSkill === 'bountyhunter' && dSkillActive);
+
+  if (G._bountyResults && (bountyA || bountyD)) {
+    const br = G._bountyResults;
+    G._bountyResults = null;
+    if (bountyA && bountyD) {
+      if (br.dWin) {
+        addLog(`<span class="grn">${pn(defender.playerIdx)} 猜中！直接获胜</span>`);
+        G._lastExplanation = '🎯 赏金猎人猜中点数！';
+        showJudgmentResult('right', attacker.playerIdx, defender.playerIdx, false);
+        exileCard(attacker.card); exileCard(defender.card);
+        handleLoss(attacker.playerIdx, defender.playerIdx, attacker.card, defender.card, aSkillActive, dSkillActive, nightWatchPlayers);
+        return;
+      } else if (br.aWin) {
+        addLog(`<span class="grn">${pn(attacker.playerIdx)} 猜中！直接获胜</span>`);
+        G._lastExplanation = '🎯 赏金猎人猜中点数！';
+        showJudgmentResult('left', defender.playerIdx, attacker.playerIdx, false);
+        exileCard(attacker.card); exileCard(defender.card);
+        handleLoss(defender.playerIdx, attacker.playerIdx, defender.card, attacker.card, dSkillActive, aSkillActive, nightWatchPlayers);
+        return;
+      }
+      // Both missed, fall through to normalCompare
+    } else if (bountyA && br.aWin) {
+      addLog(`<span class="grn">${pn(attacker.playerIdx)} 猜中！直接获胜</span>`);
+      G._lastExplanation = '🎯 赏金猎人猜中点数！';
+      showJudgmentResult('left', defender.playerIdx, attacker.playerIdx, false);
+      exileCard(attacker.card); exileCard(defender.card);
+      handleLoss(defender.playerIdx, attacker.playerIdx, defender.card, attacker.card, dSkillActive, aSkillActive, nightWatchPlayers);
+      return;
+    } else if (bountyD && br.dWin) {
+      addLog(`<span class="grn">${pn(defender.playerIdx)} 猜中！直接获胜</span>`);
+      G._lastExplanation = '🎯 赏金猎人猜中点数！';
+      showJudgmentResult('right', attacker.playerIdx, defender.playerIdx, false);
+      exileCard(attacker.card); exileCard(defender.card);
+      handleLoss(attacker.playerIdx, defender.playerIdx, attacker.card, defender.card, aSkillActive, dSkillActive, nightWatchPlayers);
+      return;
+    }
+    // Guess missed, fall through to normalCompare
+  } else if (bountyA || bountyD) {
+    // Fallback: shouldn't happen normally, clear any stale data
+    G._bountyResults = null;
+  }
+
+  normalCompare(attacker, defender, aSkill, dSkill, aSkillActive, dSkillActive, nightWatchPlayers);
+}
+
+function normalCompare(attacker, defender, aSkill, dSkill, aSkillActive, dSkillActive, nightWatchPlayers) {
+  let aPts = attacker.card.pts;
+  let dPts = defender.card.pts;
+  const aDef = getCardDef(attacker.card.id);
+  const dDef = getCardDef(defender.card.id);
+  G._lastExplanation = '';
+
+  // Coward: if opponent pts > 5, coward wins
+  let cowardOverride = null;
+  const aIsCoward = (aSkill === 'coward' && aSkillActive && dPts > 5);
+  const dIsCoward = (dSkill === 'coward' && dSkillActive && aPts > 5);
+  if (aIsCoward && dIsCoward) {
+    showSkillFloat('胆小鬼对决：平局');
+    addLog(`双方胆小鬼同时触发，平局！`);
+    cowardOverride = 'tie';
+    G._lastExplanation = '💀 双方胆小鬼同时以弱胜强，平局！';
+  } else if (aIsCoward) {
+    showSkillFloat('胆小鬼：以弱胜强');
+    addLog(`胆小鬼效果：对手点数${dPts}>5，胆小鬼获胜！`);
+    cowardOverride = 'a';
+    G._lastExplanation = '💀 胆小鬼：对手点数>5，以弱胜强！';
+  } else if (dIsCoward) {
+    showSkillFloat('胆小鬼：以弱胜强');
+    addLog(`胆小鬼效果：对手点数${aPts}>5，胆小鬼获胜！`);
+    cowardOverride = 'd';
+    G._lastExplanation = '💀 胆小鬼：对手点数>5，以弱胜强！';
+  }
+
+  let winner, loser;
+  if (cowardOverride === 'a') {
+    winner = attacker; loser = defender;
+  } else if (cowardOverride === 'd') {
+    winner = defender; loser = attacker;
+  } else if (cowardOverride === 'tie') {
+    winner = null; loser = null;
+  } else {
+    // Rogue vs Thief: Rogue wins (nullified thief, rogue dominates)
+    const aIsRogue = aDef.id === 'rogue';
+    const dIsRogue = dDef.id === 'rogue';
+    const aIsThief = aDef.id === 'thief';
+    const dIsThief = dDef.id === 'thief';
+    if (aIsRogue && dIsThief) {
+      showSkillFloat('流氓：压制小偷');
+      addLog('流氓压制小偷，流氓获胜');
+      winner = attacker; loser = defender;
+      G._lastExplanation = '😈 流氓压制小偷';
+    } else if (dIsRogue && aIsThief) {
+      showSkillFloat('流氓：压制小偷');
+      addLog('流氓压制小偷，流氓获胜');
+      winner = defender; loser = attacker;
+      G._lastExplanation = '😈 流氓压制小偷';
+    } else if (aSkill === 'soldier' && dSkill === 'soldier' && aSkillActive && dSkillActive && aPts === dPts) {
+      showSkillFloat('士兵对决：比手牌');
+      const aHand = G.players[attacker.playerIdx].hand.length;
+      const dHand = G.players[defender.playerIdx].hand.length;
+      if (aHand < dHand) { winner = attacker; loser = defender; }
+      else if (dHand < aHand) { winner = defender; loser = attacker; }
+      else { winner = null; loser = null; } // tie
+      if (winner) { addLog(`士兵对决：手牌少者获胜`); G._lastExplanation = '🛡️ 士兵对决：手牌少者胜'; }
+      else { addLog(`士兵对决：手牌相同，平局`); G._lastExplanation = '🛡️ 士兵对决：手牌相同，平局'; }
+    } else if (aPts > dPts) {
+      winner = attacker; loser = defender;
+      G._lastExplanation = aDef.emoji + ' ' + aDef.name + ' ' + aPts + '点 > ' + dPts + '点';
+    } else if (dPts > aPts) {
+      winner = defender; loser = attacker;
+      G._lastExplanation = dDef.emoji + ' ' + dDef.name + ' ' + dPts + '点 > ' + aPts + '点';
+    } else {
+      winner = null; loser = null;
+      G._lastExplanation = '⚖️ 同为' + aPts + '点，平局！';
+    }
+  }
+
+  exileCard(attacker.card);
+  exileCard(defender.card);
+
+  if (winner === null) {
+    // Tie
+    showJudgmentResult(null, null, null, true);
+    clearAllBubbles();
+    showActionBubble(attacker.playerIdx, '平局！', 'bubble-tie', 5000);
+    showActionBubble(defender.playerIdx, '平局！', 'bubble-tie', 5000);
+    addLog(`平局！双方各抽1张牌`);
+    if (!nightWatchPlayers.includes(attacker.playerIdx)) drawCards(attacker.playerIdx, 1);
+    if (!nightWatchPlayers.includes(defender.playerIdx)) drawCards(defender.playerIdx, 1);
+    if (nightWatchPlayers.length > 0) addLog(`守夜人效果：出守夜人的玩家不抽牌`);
+    finishRound(defender.playerIdx, nightWatchPlayers);
+  } else {
+    const winSide = (winner === attacker) ? 'left' : 'right';
+    showJudgmentResult(winSide, loser.playerIdx, winner.playerIdx, false);
+    clearAllBubbles();
+    var winDef = getCardDef(winner.card.id);
+    var loseDef = getCardDef(loser.card.id);
+    var _winPers = G.players[winner.playerIdx].personality;
+    var _losePers = G.players[loser.playerIdx].personality;
+    showActionBubble(winner.playerIdx, _winPers ? _winPers.winLine : (winDef.emoji + ' 胜利！'), 'bubble-win', 5000);
+    showActionBubble(loser.playerIdx, _losePers ? _losePers.loseLine : (loseDef.emoji + ' 失败...'), 'bubble-lose', 5000);
+    addLog(`<span class="grn">${pn(winner.playerIdx)} 获胜！</span>`);
+    if (winner.playerIdx === 0) playRoundWin();
+    else if (loser.playerIdx === 0) playRoundLose();
+    handleLoss(loser.playerIdx, winner.playerIdx, loser.card, winner.card,
+      loser === attacker ? aSkillActive : dSkillActive,
+      winner === attacker ? aSkillActive : dSkillActive,
+      nightWatchPlayers);
+  }
+}
+
+function handleLoss(loserIdx, winnerIdx, loserCard, winnerCard, loserSkillActive, winnerSkillActive, nightWatchPlayers) {
+  const loserDef = getCardDef(loserCard.id);
+  const winnerDef = getCardDef(winnerCard.id);
+
+  // Determine effective skill of winner
+  let winnerSkill = winnerCard.id;
+  // Check if performer copied
+  if (winnerCard.id === 'performer' && winnerSkillActive) {
+    winnerSkill = loserCard.id;
+  }
+  let loserSkill = loserCard.id;
+  if (loserCard.id === 'performer' && loserSkillActive) {
+    loserSkill = winnerCard.id;
+  }
+
+  // Mercenary: if opponent pts > 6, no draw penalty when losing
+  let mercenaryProtection = false;
+  if (loserSkill === 'mercenary' && loserSkillActive && winnerCard.pts > 5) {
+    showSkillFloat('佣兵：免除惩罚');
+    addLog(`佣兵效果：对手点数${winnerCard.pts}>5，输了不罚牌`);
+    mercenaryProtection = true;
+  }
+
+  // Shepherd: when losing, draw 3 pick 1
+  let shepherdTrigger = false;
+  if (loserSkill === 'shepherd' && loserSkillActive) {
+    showSkillFloat('牧羊人：抽3选1');
+    shepherdTrigger = true;
+  }
+
+  // Loser draws 1 (unless protected)
+  // Note: nightWatchPlayers only contains PHYSICAL nightwatch card holders
+  // Performer copying nightwatch does NOT get the no-draw benefit
+  const loserIsNightWatch = nightWatchPlayers.includes(loserIdx);
+  if (!mercenaryProtection && !loserIsNightWatch) {
+    if (shepherdTrigger) {
+      doShepherdPick(loserIdx, () => {
+        afterLossPenalty(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers);
+      });
+      return;
+    } else {
+      drawCards(loserIdx, 1);
+      addLog(`${pn(loserIdx)} 抽了1张牌`);
+    }
+  } else if (loserIsNightWatch) {
+    showSkillFloat('守夜人：不抽牌');
+    addLog(`守夜人效果：${pn(loserIdx)} 不抽牌`);
+  }
+
+  afterLossPenalty(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers);
+}
+
+function afterLossPenalty(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers) {
+  // Lord: winner can exile 1 additional hand card
+  if (winnerSkill === 'lord' && winnerSkillActive) {
+    if (G.players[winnerIdx].hand.length > 0) {
+      showSkillFloat('领主：流放手牌');
+      doLordExile(winnerIdx, () => {
+        if (checkWin()) return;
+        afterWinnerEffects(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers);
+      });
+      return;
+    }
+  }
+
+  afterWinnerEffects(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers);
+}
+
+function afterWinnerEffects(winnerIdx, winnerSkill, winnerSkillActive, loserIdx, nightWatchPlayers) {
+  // Demon: if wins, opponent takes 1 card from demon's hand (demon chooses)
+  if (winnerSkill === 'demon' && winnerSkillActive) {
+    if (G.players[winnerIdx].hand.length > 0) {
+      showSkillFloat('恶魔：赠予卡牌');
+      doDemonGive(winnerIdx, loserIdx, () => {
+        if (checkWin()) return;
+        finishRound(G.judgeCard.playerIdx, nightWatchPlayers);
+      });
+      return;
+    }
+  }
+
+  finishRound(G.judgeCard.playerIdx, nightWatchPlayers);
+}
+
+function finishRound(nextPlayerIdx, nightWatchPlayers) {
+  if (checkWin()) return;
+  G.activePlayer = nextPlayerIdx;
+  // Ensure active player is alive
+  if (G.players[G.activePlayer].eliminated || G.players[G.activePlayer].hand.length === 0) {
+    if (checkWin()) return;
+    G.activePlayer = nextAlive(G.activePlayer);
+  }
+  animateArenaToExile();
+  renderAll();
+  // Show click-to-continue after judgment resolves
+  showClickContinue(() => {
+    setTimeout(startTurn, 400);
+  });
+}
+
+// ==================== SPECIAL ACTIONS ====================
+function doBountyGuess(guesserIdx, targetPts, targetIdx, callback) {
+  const p = G.players[guesserIdx];
+  showSkillFloat('赏金猎人：猜测点数');
+  addLog(`${pn(guesserIdx)} 使用赏金猎人，猜测 ${pn(targetIdx)} 的点数...`);
+
+  if (p.isHuman) {
+    showBountyModal(targetPts, callback);
+  } else {
+    aiDelay(() => {
+      const guess = aiBountyGuess(guesserIdx, targetPts);
+      addLog(`${pn(guesserIdx)} 猜测点数为 ${guess}`);
+      showAIGuessDisplay(guess, guess === targetPts);
+      callback(guess === targetPts);
+    });
+  }
+}
+
+function showBountyModal(targetPts, callback) {
+  // Dismiss any lingering click-to-continue overlay
+  const cc = document.getElementById('clickContinue');
+  cc.classList.remove('show');
+  G._clickCallback = null;
+
+  const modal = document.getElementById('modalBounty');
+  const grid = document.getElementById('guessGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i <= 9; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'guess-btn';
+    btn.textContent = i;
+    btn.onclick = () => {
+      if (G.phase === 'gameover') return;
+      modal.classList.remove('show');
+      addLog(`你猜测点数为 ${i}`);
+      callback(i === targetPts);
+    };
+    grid.appendChild(btn);
+  }
+  modal.classList.add('show');
+}
+
+function doShepherdPick(playerIdx, callback) {
+  if (G.deck.length < 3 && G.exile.length > 0) {
+    G.deck = G.deck.concat(G.exile);
+    G.exile = [];
+    shuffle(G.deck);
+    addLog('<span class="hl">牌堆不足，流放区已洗入牌堆</span>');
+  }
+  const drawn = drawCardsNoBind(3);
+  if (drawn.length === 0) { callback(); return; }
+  if (drawn.length === 1) {
+    G.players[playerIdx].hand.push(drawn[0]);
+    addLog(`牧羊人：${pn(playerIdx)} 抽到1张牌并保留`);
+    callback();
+    return;
+  }
+
+  addLog(`牧羊人效果：${pn(playerIdx)} 抽3选1`);
+
+  if (G.players[playerIdx].isHuman) {
+    showShepherdModal(playerIdx, drawn, callback);
+  } else {
+    aiDelay(() => {
+      // AI picks best (or random for easy)
+      const pick = aiShepherdPick(playerIdx, drawn);
+      G.players[playerIdx].hand.push(pick);
+      for (const c of drawn) {
+        if (c.uid !== pick.uid) exileCard(c);
+      }
+      addLog(`${pn(playerIdx)} 选择保留1张，流放其余`);
+      callback();
+    });
+  }
+}
+
+function showShepherdModal(playerIdx, drawn, callback) {
+  document.getElementById('clickContinue').classList.remove('show');
+  G._clickCallback = null;
+  const modal = document.getElementById('modalShepherd');
+  const cardsDiv = document.getElementById('shepherdCards');
+  const confirmBtn = document.getElementById('shepherdConfirm');
+  let selectedUid = null;
+  cardsDiv.innerHTML = '';
+
+  for (const c of drawn) {
+    const el = createCardElement(c, false);
+    el.onclick = () => {
+      selectedUid = c.uid;
+      cardsDiv.querySelectorAll('.card').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      confirmBtn.disabled = false;
+    };
+    cardsDiv.appendChild(el);
+  }
+  confirmBtn.disabled = true;
+  confirmBtn.onclick = () => {
+    if (G.phase === 'gameover') return;
+    if (selectedUid === null) return;
+    modal.classList.remove('show');
+    const pick = drawn.find(c => c.uid === selectedUid);
+    G.players[playerIdx].hand.push(pick);
+    for (const c of drawn) {
+      if (c.uid !== selectedUid) exileCard(c);
+    }
+    addLog(`你选择保留1张，流放其余`);
+    callback();
+  };
+  modal.classList.add('show');
+}
+
+function doLordExile(playerIdx, callback) {
+  addLog(`领主效果：${pn(playerIdx)} 可以流放1张手牌`);
+  if (G.players[playerIdx].isHuman) {
+    showLordModal(playerIdx, callback);
+  } else {
+    aiDelay(() => {
+      const hand = G.players[playerIdx].hand;
+      if (hand.length === 0) { callback(); return; }
+      // AI picks worst card to exile
+      const pick = aiLordExile(playerIdx);
+      removeFromHand(playerIdx, pick.uid);
+      exileCard(pick);
+      addLog(`${pn(playerIdx)} 流放了1张手牌`);
+      callback();
+    });
+  }
+}
+
+function showLordModal(playerIdx, callback) {
+  document.getElementById('clickContinue').classList.remove('show');
+  G._clickCallback = null;
+  const modal = document.getElementById('modalLord');
+  const cardsDiv = document.getElementById('lordCards');
+  const confirmBtn = document.getElementById('lordConfirm');
+  let selectedUid = null;
+  cardsDiv.innerHTML = '';
+
+  for (const c of G.players[playerIdx].hand) {
+    const el = createCardElement(c, false);
+    el.onclick = () => {
+      selectedUid = c.uid;
+      cardsDiv.querySelectorAll('.card').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      confirmBtn.disabled = false;
+    };
+    cardsDiv.appendChild(el);
+  }
+  confirmBtn.disabled = true;
+  confirmBtn.onclick = () => {
+    if (G.phase === 'gameover') return;
+    if (selectedUid === null) return;
+    modal.classList.remove('show');
+    const pick = removeFromHand(playerIdx, selectedUid);
+    exileCard(pick);
+    addLog(`你流放了1张手牌`);
+    callback();
+  };
+  modal.classList.add('show');
+}
+
+function doDemonGive(demonIdx, targetIdx, callback) {
+  addLog(`恶魔效果：${pn(demonIdx)} 选择1张牌给 ${pn(targetIdx)}`);
+  if (G.players[demonIdx].isHuman) {
+    showDemonModal(demonIdx, targetIdx, callback);
+  } else {
+    aiDelay(() => {
+      const hand = G.players[demonIdx].hand;
+      if (hand.length === 0) { callback(); return; }
+      const pick = aiDemonGive(demonIdx);
+      removeFromHand(demonIdx, pick.uid);
+      G.players[targetIdx].hand.push(pick);
+      addLog(`${pn(demonIdx)} 给了 ${pn(targetIdx)} 一张牌`);
+      callback();
+    });
+  }
+}
+
+function showDemonModal(demonIdx, targetIdx, callback) {
+  document.getElementById('clickContinue').classList.remove('show');
+  G._clickCallback = null;
+  const modal = document.getElementById('modalDemon');
+  const cardsDiv = document.getElementById('demonCards');
+  const confirmBtn = document.getElementById('demonConfirm');
+  let selectedUid = null;
+  cardsDiv.innerHTML = '';
+
+  for (const c of G.players[demonIdx].hand) {
+    const el = createCardElement(c, false);
+    el.onclick = () => {
+      selectedUid = c.uid;
+      cardsDiv.querySelectorAll('.card').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      confirmBtn.disabled = false;
+    };
+    cardsDiv.appendChild(el);
+  }
+  confirmBtn.disabled = true;
+  confirmBtn.onclick = () => {
+    if (G.phase === 'gameover') return;
+    if (selectedUid === null) return;
+    modal.classList.remove('show');
+    const pick = removeFromHand(demonIdx, selectedUid);
+    G.players[targetIdx].hand.push(pick);
+    addLog(`你给了 ${pn(targetIdx)} 一张牌`);
+    callback();
+  };
+  modal.classList.add('show');
+}
+
+// ==================== AI LOGIC ====================
+function aiDelay(fn) {
+  if (G._skipNextClick) {
+    G._skipNextClick = false;
+    setTimeout(fn, 700 + Math.random() * 400);
+  } else {
+    showClickContinue(() => {
+      setTimeout(fn, 300 + Math.random() * 300);
+    });
+  }
+}
+
+function showClickContinue(callback) {
+  if (G.phase === 'gameover') { callback(); return; }
+  const overlay = document.getElementById('clickContinue');
+  overlay.classList.add('show');
+  G._clickCallback = callback;
+}
+
+function resolveClick() {
+  const overlay = document.getElementById('clickContinue');
+  overlay.classList.remove('show');
+  const cb = G._clickCallback;
+  G._clickCallback = null;
+  if (cb) cb();
+}
+
+(function() {
+  const overlay = document.getElementById('clickContinue');
+  function handleContinue(e) {
+    if (!G._clickCallback) return;
+    e.preventDefault();
+    e.stopPropagation();
+    resolveClick();
+  }
+  overlay.addEventListener('click', handleContinue);
+  overlay.addEventListener('touchend', handleContinue);
+})();
+
+// Collapse hand when tapping outside hand area
+(function() {
+  const board = document.getElementById('circleBoard');
+  if (board) {
+    board.addEventListener('click', function() {
+      if (G && G._handExpanded) {
+        G._handExpanded = false;
+        renderHand();
+      }
+    });
+  }
+})();
+
+function aiChoosePlay(idx, playable) {
+  const d = G.difficulty;
+  if (d === 'easy') return playable[Math.floor(Math.random() * playable.length)];
+
+  if (d === 'medium') {
+    // Prefer higher point cards
+    const sorted = [...playable].sort((a, b) => b.pts - a.pts);
+    // 70% pick from top half
+    if (Math.random() < 0.7 && sorted.length > 1) {
+      const top = sorted.slice(0, Math.ceil(sorted.length / 2));
+      return top[Math.floor(Math.random() * top.length)];
+    }
+    return sorted[Math.floor(Math.random() * sorted.length)];
+  }
+
+  // Hard: use personality-based strategy
+  var personality = G.players[idx].personality;
+  if (personality) {
+    var sorted = [...playable].sort((a, b) => b.pts - a.pts);
+    var skillCards = playable.filter(c => ['thief','bountyhunter','performer','rogue','coward','walkingdead','zombie','demon'].indexOf(c.id) >= 0);
+    if (personality.style === 'aggressive' || personality.style === 'berserker') {
+      if (Math.random() < personality.highCardBias) return sorted[0];
+      return sorted[Math.floor(Math.random() * Math.ceil(sorted.length / 2))];
+    } else if (personality.style === 'defensive') {
+      var rev = [...playable].sort((a, b) => a.pts - b.pts);
+      if (Math.random() < (1 - personality.highCardBias)) return rev[0];
+      return rev[Math.floor(Math.random() * rev.length)];
+    } else if (personality.style === 'gambler') {
+      return playable[Math.floor(Math.random() * playable.length)];
+    } else if (personality.style === 'assassin' || personality.style === 'trickster') {
+      // Prefer skill cards
+      if (skillCards.length > 0 && Math.random() < personality.skillBias) {
+        return skillCards[Math.floor(Math.random() * skillCards.length)];
+      }
+      var mid = Math.floor(sorted.length / 2);
+      var midCards = sorted.slice(Math.max(0, mid - 1), mid + 2);
+      return midCards[Math.floor(Math.random() * midCards.length)];
+    } else if (personality.style === 'tactician') {
+      // Balanced: sometimes skill, sometimes high
+      if (skillCards.length > 0 && Math.random() < personality.skillBias) {
+        return skillCards[Math.floor(Math.random() * skillCards.length)];
+      }
+      if (Math.random() < personality.highCardBias) return sorted[0];
+      return sorted[Math.floor(Math.random() * sorted.length)];
+    } else if (personality.style === 'opportunist') {
+      // Prefer low-cost cards early, save strong cards
+      if (G.turnCount < 5) {
+        var rev = [...playable].sort((a, b) => a.pts - b.pts);
+        return rev[Math.floor(Math.random() * Math.ceil(rev.length / 2))];
+      }
+      if (skillCards.length > 0 && Math.random() < personality.skillBias) {
+        return skillCards[Math.floor(Math.random() * skillCards.length)];
+      }
+      return sorted[0];
+    }
+  }
+
+  // Fallback hard: strategic
+  var zombie = playable.find(c => c.id === 'zombie');
+  if (zombie && Math.random() < 0.6) return zombie;
+  var wd = playable.find(c => c.id === 'walkingdead');
+  if (wd && Math.random() < 0.7) return wd;
+  var sorted = [...playable].sort((a, b) => b.pts - a.pts);
+  if (Math.random() < 0.6) return sorted[0];
+  return sorted[Math.floor(Math.random() * Math.ceil(sorted.length / 2))];
+}
+
+function aiWillJudge(idx) {
+  const d = G.difficulty;
+  const playable = getPlayableCards(idx, true);
+  if (playable.length === 0) return false;
+
+  if (d === 'easy') return Math.random() < 0.4;
+  if (d === 'medium') return Math.random() < 0.6;
+
+  // Hard: use personality bias if available
+  const personality = G.players[idx].personality;
+  if (personality) {
+    if (playable.some(c => c.pts >= 5)) return Math.random() < personality.judgeBias;
+    if (playable.some(c => c.id === 'coward')) return Math.random() < 0.7;
+    return Math.random() < (personality.judgeBias * 0.7);
+  }
+
+  // Fallback hard logic
+  if (playable.some(c => c.pts >= 5)) return Math.random() < 0.85;
+  if (playable.some(c => c.id === 'coward')) return Math.random() < 0.7;
+  return Math.random() < 0.6;
+}
+
+function aiChooseJudge(idx, playable) {
+  const d = G.difficulty;
+  if (d === 'easy') return playable[Math.floor(Math.random() * playable.length)];
+
+  if (d === 'medium') {
+    const sorted = [...playable].sort((a, b) => b.pts - a.pts);
+    return sorted[0];
+  }
+
+  // Hard: counter-pick
+  // If we have coward, consider playing it (good vs high pts)
+  const coward = playable.find(c => c.id === 'coward');
+  if (coward && Math.random() < 0.5) return coward;
+
+  // Rogue to nullify
+  const rogue = playable.find(c => c.id === 'rogue');
+  if (rogue && Math.random() < 0.4) return rogue;
+
+  // Thief to steal
+  const thief = playable.find(c => c.id === 'thief');
+  if (thief && Math.random() < 0.3) return thief;
+
+  // Bounty hunter
+  const bh = playable.find(c => c.id === 'bountyhunter');
+  if (bh && Math.random() < 0.5) return bh;
+
+  // Default: highest pts
+  const sorted = [...playable].sort((a, b) => b.pts - a.pts);
+  return sorted[0];
+}
+
+function aiBountyGuess(guesserIdx, targetPts) {
+  const d = G.difficulty;
+  if (d === 'easy') return Math.floor(Math.random() * 8); // 0-7
+
+  if (d === 'medium') {
+    // Guess common values
+    const common = [2, 3, 5, 6];
+    return common[Math.floor(Math.random() * common.length)];
+  }
+
+  // Hard: track exiled cards and guess smartly, with randomness
+  const exiledPts = {};
+  for (const c of G.exile) {
+    exiledPts[c.pts] = (exiledPts[c.pts] || 0) + 1;
+  }
+  const totalByPts = {};
+  for (const def of CARD_DEFS) {
+    totalByPts[def.pts] = (totalByPts[def.pts] || 0) + def.count;
+  }
+  const remaining = {};
+  for (const pts in totalByPts) {
+    remaining[pts] = totalByPts[pts] - (exiledPts[pts] || 0);
+  }
+  const myHand = G.players[guesserIdx].hand;
+  for (const c of myHand) {
+    remaining[c.pts] = (remaining[c.pts] || 0) - 1;
+  }
+  // Build ranked list of candidates
+  var candidates = [];
+  for (const pts in remaining) {
+    if (remaining[pts] > 0) candidates.push({ pts: parseInt(pts), count: remaining[pts] });
+  }
+  candidates.sort((a, b) => b.count - a.count);
+  if (candidates.length === 0) return 5;
+  // 25% chance to pick second-best or random candidate for unpredictability
+  if (Math.random() < 0.25 && candidates.length > 1) {
+    // Pick from 2nd or 3rd best
+    var pool = candidates.slice(1, Math.min(candidates.length, 4));
+    return pool[Math.floor(Math.random() * pool.length)].pts;
+  }
+  return candidates[0].pts;
+}
+
+function aiShepherdPick(idx, drawn) {
+  const d = G.difficulty;
+  if (d === 'easy') return drawn[Math.floor(Math.random() * drawn.length)];
+  // Pick highest pts
+  return drawn.reduce((best, c) => c.pts > best.pts ? c : best, drawn[0]);
+}
+
+function aiLordExile(idx) {
+  const hand = G.players[idx].hand;
+  const d = G.difficulty;
+  if (d === 'easy') return hand[Math.floor(Math.random() * hand.length)];
+  // Exile lowest pts card, or zombie (zombie restricts play)
+  const zombie = hand.find(c => c.id === 'zombie');
+  if (zombie) return zombie;
+  return hand.reduce((worst, c) => c.pts < worst.pts ? c : worst, hand[0]);
+}
+
+function aiDemonGive(idx) {
+  const hand = G.players[idx].hand;
+  const d = G.difficulty;
+  if (d === 'easy') return hand[Math.floor(Math.random() * hand.length)];
+  // Give zombie if possible (restricts opponent)
+  const zombie = hand.find(c => c.id === 'zombie');
+  if (zombie) return zombie;
+  // Give walking dead
+  const wd = hand.find(c => c.id === 'walkingdead');
+  if (wd) return wd;
+  // Give lowest pts
+  return hand.reduce((worst, c) => c.pts < worst.pts ? c : worst, hand[0]);
+}
+
+// ==================== RENDERING ====================
+function createCardElement(card, checkDisabled) {
+  const def = getCardDef(card.id);
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.dataset.pts = def.pts;
+  el.dataset.uid = card.uid;
+  el.innerHTML = `<span class="card-pts-left">${def.pts}</span><span class="card-emoji">${def.emoji}</span><span class="card-name">${def.name}</span><span class="card-pts">${def.pts}</span>`;
+  if (checkDisabled) {
+    const isJudgment = G.phase === 'judge-round';
+    const playable = getPlayableCards(0, isJudgment);
+    if (!playable.find(c => c.uid === card.uid)) {
+      el.classList.add('disabled');
+      // Show zombie lock reason
+      const hasZombie = G.players[0].hand.some(c => c.id === 'zombie');
+      if (hasZombie && def.pts <= 3 && card.id !== 'zombie') {
+        const lock = document.createElement('span');
+        lock.className = 'zombie-lock';
+        lock.textContent = '💀僵尸限制';
+        el.appendChild(lock);
+      }
+    }
+  }
+  return el;
+}
+
+function renderAll() {
+  renderUtilityBar();
+  renderPlayerNodes();
+  renderArena();
+  renderHand();
+  renderActions();
+}
+
+function renderUtilityBar() {
+  const bar = document.getElementById('utilityBar');
+  // Only rebuild buttons once, then update text
+  if (!bar._initialized) {
+    bar.innerHTML = '';
+    bar.className = 'utility-bar';
+    const info = document.createElement('div');
+    info.className = 'ub-info';
+    const tc = document.createElement('span');
+    tc.className = 'ub-turn';
+    info.appendChild(tc);
+    const deckInfo = document.createElement('span');
+    deckInfo.className = 'ub-deck-info';
+    info.appendChild(deckInfo);
+    bar.appendChild(info);
+    const mb = document.createElement('button');
+    mb.className = 'bgm-btn';
+    mb.onclick = toggleBGM;
+    bar.appendChild(mb);
+    var vol = document.createElement('input');
+    vol.type = 'range';
+    vol.min = '0';
+    vol.max = '100';
+    vol.value = String(Math.round(globalVolume * 100));
+    vol.className = 'ub-volume';
+    vol.oninput = function() {
+      globalVolume = this.value / 100;
+      try { localStorage.setItem('jd_volume', String(globalVolume)); } catch(e) {}
+      // Update active audio nodes
+      if (typeof lobbyBgmNodes !== 'undefined' && lobbyBgmNodes && lobbyBgmNodes.master) lobbyBgmNodes.master.gain.value = globalVolume;
+      if (typeof bgmNodes !== 'undefined' && bgmNodes && bgmNodes.master) bgmNodes.master.gain.value = globalVolume;
+    };
+    bar.appendChild(vol);
+    const rb = document.createElement('button');
+    rb.className = 'rules-btn';
+    rb.textContent = '规则';
+    rb.onclick = showRules;
+    bar.appendChild(rb);
+    const sb = document.createElement('button');
+    sb.className = 'surrender-btn';
+    sb.textContent = '投降';
+    sb.onclick = showSurrender;
+    bar.appendChild(sb);
+    bar._initialized = true;
+  }
+  // Update dynamic content
+  const tc = bar.querySelector('.ub-turn');
+  if (tc) {
+    tc.textContent = G.turnCount > 0 ? 'R' + G.turnCount : '';
+    tc.style.display = G.turnCount > 0 ? '' : 'none';
+  }
+  const deckInfo = bar.querySelector('.ub-deck-info');
+  if (deckInfo) deckInfo.textContent = '牌堆:' + G.deck.length + ' 流放:' + G.exile.length;
+  const mb = bar.querySelector('.bgm-btn');
+  if (mb) {
+    mb.className = 'bgm-btn' + (bgmPlaying ? ' playing' : '');
+    mb.textContent = bgmPlaying ? '🔊' : '🔇';
+    mb.style.display = (bgmPlaying || G.phase) ? '' : 'none';
+  }
+  var volSlider = bar.querySelector('.ub-volume');
+  if (volSlider) volSlider.value = String(Math.round(globalVolume * 100));
+}
+
+function renderPlayerNodes() {
+  const board = document.getElementById('circleBoard');
+  const players = G.players;
+  const humanIdx = 0;
+  const aiPlayers = players.filter(p => !p.isHuman);
+
+  // Only compute layout on first render or player count change
+  if (!board._layoutCache || board._layoutCache.count !== players.length) {
+    const boardRect = board.getBoundingClientRect();
+    const w = boardRect.width || 360;
+    const h = boardRect.height || 400;
+    const centerX = w / 2;
+    const radiusX = w * 0.38;
+    const radiusY = h * 0.32;
+    const topY = 20;
+    const aiCount = aiPlayers.length;
+    const positions = {};
+    for (let i = 0; i < aiCount; i++) {
+      const angle = Math.PI + (Math.PI * (i + 1)) / (aiCount + 1);
+      positions[aiPlayers[i].idx] = { x: centerX + radiusX * Math.cos(angle), y: topY + radiusY * (1 + Math.sin(angle)) * 0.6 };
+    }
+    positions[0] = { cx: centerX };
+    board._layoutCache = { count: players.length, positions, centerX };
+  }
+  const positions = board._layoutCache.positions;
+  const centerX = board._layoutCache.centerX;
+
+  // Update or create AI nodes
+  for (let i = 0; i < aiPlayers.length; i++) {
+    const p = aiPlayers[i];
+    let node = document.getElementById('playerNode' + p.idx);
+    const newClass = 'player-node' + (p.idx === G.activePlayer ? ' pn-active' : '') + (p.eliminated ? ' pn-eliminated' : '');
+    if (!node) {
+      node = document.createElement('div');
+      node.id = 'playerNode' + p.idx;
+      node.style.left = positions[p.idx].x + 'px';
+      node.style.top = positions[p.idx].y + 'px';
+      node.style.transform = 'translateX(-50%)';
+      board.appendChild(node);
+    }
+    node.className = newClass;
+    // Update content without destroying speech bubbles
+    const bubble = node.querySelector('.speech-bubble');
+    let html = '<div class="pn-name">' + p.name + '</div><div class="pn-cards">';
+    const showCount = Math.min(p.hand.length, 6);
+    for (let j = 0; j < showCount; j++) html += '<div class="pn-card-back"></div>';
+    html += '</div><div class="pn-count">' + p.hand.length + '牌</div>';
+    node.innerHTML = html;
+    if (bubble) node.appendChild(bubble);
+  }
+
+  // Update or create human node
+  const humanP = players[humanIdx];
+  let humanNode = document.getElementById('playerNode0');
+  const humanClass = 'player-node pn-human' + (humanP.idx === G.activePlayer ? ' pn-active' : '') + (humanP.eliminated ? ' pn-eliminated' : '');
+  if (!humanNode) {
+    humanNode = document.createElement('div');
+    humanNode.id = 'playerNode0';
+    humanNode.style.left = centerX + 'px';
+    humanNode.style.bottom = '8px';
+    humanNode.style.transform = 'translateX(-50%)';
+    board.appendChild(humanNode);
+  }
+  humanNode.className = humanClass;
+  const humanBubble = humanNode.querySelector('.speech-bubble');
+  humanNode.innerHTML = '<div class="pn-name">' + humanP.name + '</div><div class="pn-count">' + humanP.hand.length + '牌</div>';
+  if (humanBubble) humanNode.appendChild(humanBubble);
+}
+
+function renderArena() {
+  const label = document.getElementById('arenaLabel');
+  const left = document.getElementById('arenaLeft');
+  const right = document.getElementById('arenaRight');
+  const vs = document.getElementById('arenaVs');
+
+  if (G.playedCard && G.judgeCard) {
+    // Both cards played - show both face-down before flip
+    label.innerHTML = '<span class="phase-tag phase-resolve">结算中</span><br>审判即将开始...';
+    left.className = 'arena-card facedown';
+    left.removeAttribute('data-pts');
+    left.innerHTML = '';
+    right.className = 'arena-card facedown right-card';
+    right.removeAttribute('data-pts');
+    right.innerHTML = '';
+    vs.textContent = 'VS';
+  } else if (G.playedCard && !G.judgeCard) {
+    label.innerHTML = '<span class="phase-tag phase-judge">等待审判</span><br>' + G.players[G.playedCard.playerIdx].name + ' 出了一张牌';
+    left.className = 'arena-card facedown';
+    left.removeAttribute('data-pts');
+    left.innerHTML = '';
+    right.className = 'arena-card empty';
+    right.removeAttribute('data-pts');
+    right.innerHTML = '审判区';
+    vs.textContent = '';
+  } else if (!G.playedCard) {
+    label.innerHTML = '<span class="phase-tag phase-play">出牌阶段</span><br>' + G.players[G.activePlayer].name + ' 的回合';
+    left.className = 'arena-card empty';
+    left.removeAttribute('data-pts');
+    left.innerHTML = '出牌区';
+    right.className = 'arena-card empty';
+    right.removeAttribute('data-pts');
+    right.innerHTML = '审判区';
+    vs.textContent = '';
+  }
+
+  // Render deck pile
+  var pileDeck = document.getElementById('pileDeck');
+  if (pileDeck) {
+    pileDeck.innerHTML = '';
+    pileDeck.onclick = function() { showDeckToast(); };
+  }
+
+  // Render exile pile
+  var pileExile = document.getElementById('pileExile');
+  if (pileExile) {
+    var ptsColors = PTS_COLORS;
+    var bgColors = BG_COLORS;
+    if (G.exile.length > 0) {
+      var topCard = G.exile[G.exile.length - 1];
+      var topDef = getCardDef(topCard.id);
+      pileExile.className = 'pile pile-exile has-card';
+      pileExile.style.borderColor = ptsColors[topDef.pts];
+      pileExile.style.background = bgColors[topDef.pts];
+      pileExile.innerHTML = '<div class="pile-top-card"><span class="pe-emoji">' + topDef.emoji + '</span><span class="pe-name">' + topDef.name + '</span></div>';
+    } else {
+      pileExile.className = 'pile pile-exile';
+      pileExile.style.borderColor = '';
+      pileExile.style.background = '';
+      pileExile.innerHTML = '';
+    }
+    pileExile.onclick = function() { showExile(); };
+  }
+}
+
+function renderArenaRevealed(attacker, defender) {
+  const arena = document.getElementById('arena');
+  const label = document.getElementById('arenaLabel');
+  const left = document.getElementById('arenaLeft');
+  const right = document.getElementById('arenaRight');
+  const vs = document.getElementById('arenaVs');
+
+  // Add judgment-reveal class for enlarged cards
+  arena.classList.add('judgment-reveal');
+
+  // Flash effect
+  let flash = arena.querySelector('.arena-flash');
+  if (!flash) {
+    flash = document.createElement('div');
+    flash.className = 'arena-flash';
+    arena.appendChild(flash);
+  }
+  flash.classList.remove('active');
+  void flash.offsetWidth;
+  flash.classList.add('active');
+
+  // Update label
+  label.textContent = '⚔️ 审 判 ⚔️';
+
+  if (attacker) {
+    const ad = getCardDef(attacker.card.id);
+    left.className = 'arena-card revealed';
+    left.dataset.pts = ad.pts;
+    left.innerHTML = `<span class="card-emoji">${ad.emoji}</span><span class="card-name">${ad.name}</span><span class="card-pts">${ad.pts}点</span><span class="card-skill">${ad.desc}</span>`;
+  }
+  if (defender) {
+    const dd = getCardDef(defender.card.id);
+    right.className = 'arena-card revealed';
+    right.dataset.pts = dd.pts;
+    right.innerHTML = `<span class="card-emoji">${dd.emoji}</span><span class="card-name">${dd.name}</span><span class="card-pts">${dd.pts}点</span><span class="card-skill">${dd.desc}</span>`;
+    vs.textContent = 'VS';
+  } else {
+    right.className = 'arena-card empty';
+    right.removeAttribute('data-pts');
+    right.innerHTML = '';
+    vs.textContent = '';
+  }
+
+  // Spawn sparks around cards
+  spawnSparks(arena, 5);
+}
+
+function spawnSparks(container, count) {
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    const colors = ['#b0a08a','#9e6b6b','#8a7a90','#ddd'];
+    spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+    spark.style.left = (30 + Math.random() * 40) + '%';
+    spark.style.top = (20 + Math.random() * 40) + '%';
+    spark.style.setProperty('--sx', (Math.random() * 120 - 60) + 'px');
+    spark.style.setProperty('--sy', (Math.random() * 120 - 60) + 'px');
+    spark.style.animation = `sparkFly ${0.5 + Math.random() * 0.6}s ease ${Math.random() * 0.3}s forwards`;
+    container.appendChild(spark);
+    setTimeout(() => spark.remove(), 1200);
+  }
+}
+
+function showJudgmentResult(winnerSide, loserPlayerIdx, winnerPlayerIdx, isTie) {
+  const left = document.getElementById('arenaLeft');
+  const right = document.getElementById('arenaRight');
+  const arena = document.getElementById('arena');
+
+  // Display skill explanation
+  var explainLabel = document.getElementById('arenaLabel');
+  if (G._lastExplanation) {
+    explainLabel.innerHTML += '<div class="arena-explain">' + G._lastExplanation + '</div>';
+  }
+
+  if (isTie) {
+    left.classList.add('card-tie');
+    right.classList.add('card-tie');
+  } else {
+    if (winnerSide === 'left') {
+      left.classList.add('card-winner');
+      right.classList.add('card-loser');
+    } else {
+      right.classList.add('card-winner');
+      left.classList.add('card-loser');
+    }
+    spawnSparks(arena, 4);
+
+    // Player node feedback
+    const nodes = document.querySelectorAll('.player-node');
+    nodes.forEach(node => {
+      node.querySelectorAll('.pn-chip-feedback').forEach(f => f.remove());
+    });
+    // Map player nodes by examining their order (AI nodes first, then human)
+    const allPlayers = G.players;
+    const board = document.getElementById('circleBoard');
+    const pnodes = board.querySelectorAll('.player-node');
+    // They are in order: AI players then human
+    const nodeMap = {};
+    const aiPlayers = allPlayers.filter(p => !p.isHuman);
+    pnodes.forEach((n, i) => {
+      if (i < aiPlayers.length) nodeMap[aiPlayers[i].idx] = n;
+      else nodeMap[0] = n;
+    });
+    if (nodeMap[loserPlayerIdx]) {
+      var fb = document.createElement('span');
+      fb.className = 'pn-chip-feedback';
+      fb.textContent = '\uD83D\uDC80';
+      nodeMap[loserPlayerIdx].appendChild(fb);
+    }
+    if (nodeMap[winnerPlayerIdx]) {
+      var fb2 = document.createElement('span');
+      fb2.className = 'pn-chip-feedback';
+      fb2.textContent = '\u2694\uFE0F';
+      nodeMap[winnerPlayerIdx].appendChild(fb2);
+    }
+  }
+}
+
+function clearJudgmentEffects() {
+  const arena = document.getElementById('arena');
+  arena.classList.remove('judgment-reveal');
+  const left = document.getElementById('arenaLeft');
+  const right = document.getElementById('arenaRight');
+  left.classList.remove('card-winner', 'card-loser', 'card-tie');
+  right.classList.remove('card-winner', 'card-loser', 'card-tie');
+  document.querySelectorAll('.player-node .pn-chip-feedback').forEach(f => f.remove());
+  document.querySelectorAll('.spark').forEach(s => s.remove());
+  document.querySelectorAll('.skill-float').forEach(s => s.remove());
+  clearAllBubbles();
+  const flash = arena.querySelector('.arena-flash');
+  if (flash) flash.classList.remove('active');
+}
+
+function renderHand() {
+  const area = document.getElementById('handArea');
+  area.innerHTML = '';
+  const p = G.players[0];
+  if (p.eliminated) return;
+
+  // Sort a copy: by pts (low→high), then by id (group same cards)
+  const sorted = [...p.hand].sort((a, b) => {
+    if (a.pts !== b.pts) return a.pts - b.pts;
+    if (a.id < b.id) return -1;
+    if (a.id > b.id) return 1;
+    return a.uid - b.uid;
+  });
+
+  const n = sorted.length;
+  if (n === 0) return;
+
+  const isExpanded = G._handExpanded;
+
+  if (isExpanded) {
+    // Expanded: horizontal scroll, all cards fully visible
+    area.className = 'hand-area expanded';
+  } else {
+    // Collapsed: overlapping fan stack
+    area.className = 'hand-area collapsed';
+  }
+
+  // Dynamically calculate collapsed margin so cards fit on screen
+  let collapsedMargin = -24;
+  if (!isExpanded && n > 1) {
+    const vw = window.innerWidth;
+    const cardW = vw <= 380 ? 54 : vw >= 768 ? 68 : 64;
+    const padding = 20;
+    const availW = vw - padding;
+    // total = cardW + (n-1)*(cardW + margin) <= availW
+    const idealMargin = (availW - cardW) / (n - 1) - cardW;
+    collapsedMargin = Math.max(idealMargin, -(cardW - 6));
+    collapsedMargin = Math.min(collapsedMargin, -18);
+  }
+
+  // Fan arc angles for collapsed mode
+  const totalArc = isExpanded ? 0 : Math.min(n * 3.5, 35);
+  const startAngle = -totalArc / 2;
+  const step = n > 1 ? totalArc / (n - 1) : 0;
+
+  for (let i = 0; i < n; i++) {
+    const c = sorted[i];
+    const el = createCardElement(c, isExpanded);
+    if (G.selectedCardUid === c.uid) el.classList.add('selected');
+    el.style.zIndex = i + 1;
+
+    if (!isExpanded) {
+      // Collapsed: apply fan rotation + dynamic margin
+      const angle = n === 1 ? 0 : startAngle + i * step;
+      el.style.transform = 'rotate(' + angle + 'deg)';
+      if (i > 0) el.style.marginLeft = collapsedMargin + 'px';
+    }
+
+    el.onclick = () => {
+      if (!isExpanded) {
+        // First tap: expand the hand
+        playClick();
+        G._handExpanded = true;
+        renderHand();
+        return;
+      }
+      if (el.classList.contains('disabled')) return;
+      playClick();
+      G.selectedCardUid = c.uid;
+      renderHand();
+      showCardPreview(c);
+    };
+    area.appendChild(el);
+  }
+
+  // Show tap hint when collapsed
+  if (!isExpanded && n > 0) {
+    const hint = document.createElement('div');
+    hint.className = 'hand-tap-hint';
+    hint.textContent = '点击展开手牌';
+    area.appendChild(hint);
+  }
+}
+
+// Animate a card flying from player position to the arena
+function animateCardToArena(playerIdx, isJudge, callback) {
+  var targetEl = document.getElementById(isJudge ? 'arenaRight' : 'arenaLeft');
+  if (!targetEl) { var arenaCards = document.getElementById('arenaCards'); if (!arenaCards) { callback(); return; } targetEl = arenaCards; }
+  var arenaRect = targetEl.getBoundingClientRect();
+  const targetX = arenaRect.left + arenaRect.width / 2 - 25;
+  const targetY = arenaRect.top + arenaRect.height / 2 - 35;
+
+  // Determine start position
+  let startX, startY;
+  if (playerIdx === 0) {
+    // Human: from bottom center of screen
+    const handArea = document.getElementById('handArea');
+    if (handArea) {
+      const hr = handArea.getBoundingClientRect();
+      startX = hr.left + hr.width / 2 - 25;
+      startY = hr.top + hr.height / 2 - 35;
+    } else {
+      startX = window.innerWidth / 2 - 25;
+      startY = window.innerHeight - 80;
+    }
+  } else {
+    // AI: from their player node
+    const node = document.getElementById('playerNode' + playerIdx);
+    if (node) {
+      const nr = node.getBoundingClientRect();
+      startX = nr.left + nr.width / 2 - 25;
+      startY = nr.top + nr.height / 2 - 35;
+    } else {
+      startX = window.innerWidth / 2 - 25;
+      startY = 40;
+    }
+  }
+
+  // Create flying card element
+  const fly = document.createElement('div');
+  fly.className = 'ai-flying-card';
+  fly.style.left = startX + 'px';
+  fly.style.top = startY + 'px';
+  fly.style.width = '50px';
+  fly.style.height = '70px';
+  document.body.appendChild(fly);
+
+  // Animate to target
+  requestAnimationFrame(() => {
+    fly.style.left = targetX + 'px';
+    fly.style.top = targetY + 'px';
+    fly.style.opacity = '0.6';
+    fly.style.transform = 'scale(0.8)';
+  });
+
+  setTimeout(() => {
+    fly.remove();
+    renderAll();
+    callback();
+  }, 550);
+}
+
+// Animate a card-back flying from deck pile to player position
+function animateDrawCard(playerIdx) {
+  var deckEl = document.getElementById('pileDeck');
+  if (!deckEl) return;
+  var deckRect = deckEl.getBoundingClientRect();
+  var targetX, targetY;
+  if (playerIdx === 0) {
+    var handArea = document.getElementById('handArea');
+    if (handArea) {
+      var hr = handArea.getBoundingClientRect();
+      targetX = hr.left + hr.width / 2 - 25;
+      targetY = hr.top + hr.height / 2 - 35;
+    } else {
+      targetX = window.innerWidth / 2 - 25;
+      targetY = window.innerHeight - 80;
+    }
+  } else {
+    var board = document.getElementById('circleBoard');
+    var pnodes = board ? board.querySelectorAll('.player-node') : [];
+    var aiPlayers = G.players.filter(function(p) { return !p.isHuman; });
+    var targetNode = null;
+    pnodes.forEach(function(n, i) {
+      if (i < aiPlayers.length && aiPlayers[i].idx === playerIdx) targetNode = n;
+    });
+    if (targetNode) {
+      var nr = targetNode.getBoundingClientRect();
+      targetX = nr.left + nr.width / 2 - 25;
+      targetY = nr.top + nr.height / 2 - 35;
+    } else {
+      targetX = window.innerWidth / 2 - 25;
+      targetY = 40;
+    }
+  }
+  var fly = document.createElement('div');
+  fly.className = 'ai-flying-card';
+  fly.style.left = deckRect.left + 'px';
+  fly.style.top = deckRect.top + 'px';
+  fly.style.width = '50px';
+  fly.style.height = '70px';
+  document.body.appendChild(fly);
+  requestAnimationFrame(function() {
+    fly.style.left = targetX + 'px';
+    fly.style.top = targetY + 'px';
+    fly.style.opacity = '0.6';
+    fly.style.transform = 'scale(0.8)';
+  });
+  setTimeout(function() { fly.remove(); }, 550);
+}
+
+// Animate a card flying from source to exile pile
+function animateToExile(sourceEl) {
+  var exileEl = document.getElementById('pileExile');
+  if (!exileEl) return;
+  var exileRect = exileEl.getBoundingClientRect();
+  var startX, startY, startW, startH;
+  if (sourceEl) {
+    var sr = sourceEl.getBoundingClientRect();
+    startX = sr.left;
+    startY = sr.top;
+    startW = sr.width;
+    startH = sr.height;
+  } else {
+    var arenaCards = document.getElementById('arenaCards');
+    if (!arenaCards) return;
+    var ar = arenaCards.getBoundingClientRect();
+    startX = ar.left + ar.width / 2 - 25;
+    startY = ar.top + ar.height / 2 - 35;
+    startW = 50;
+    startH = 70;
+  }
+  var fly = document.createElement('div');
+  fly.className = 'ai-flying-card';
+  fly.style.left = startX + 'px';
+  fly.style.top = startY + 'px';
+  fly.style.width = startW + 'px';
+  fly.style.height = startH + 'px';
+  fly.style.borderRadius = '10px';
+  document.body.appendChild(fly);
+  requestAnimationFrame(function() {
+    fly.style.left = (exileRect.left + exileRect.width / 2 - 25) + 'px';
+    fly.style.top = (exileRect.top + exileRect.height / 2 - 35) + 'px';
+    fly.style.width = '50px';
+    fly.style.height = '70px';
+    fly.style.opacity = '0.5';
+  });
+  setTimeout(function() { fly.remove(); }, 600);
+}
+
+// Animate arena cards flying to exile pile
+function animateArenaToExile() {
+  var left = document.getElementById('arenaLeft');
+  var right = document.getElementById('arenaRight');
+  var exile = document.getElementById('pileExile');
+  if (!exile) return;
+  var exileRect = exile.getBoundingClientRect();
+
+  [left, right].forEach(function(el) {
+    if (!el || el.classList.contains('empty')) return;
+    var rect = el.getBoundingClientRect();
+    var fly = document.createElement('div');
+    fly.className = 'ai-flying-card';
+    fly.style.left = rect.left + 'px';
+    fly.style.top = rect.top + 'px';
+    fly.style.width = rect.width + 'px';
+    fly.style.height = rect.height + 'px';
+    fly.style.borderRadius = '10px';
+    document.body.appendChild(fly);
+    requestAnimationFrame(function() {
+      fly.style.left = (exileRect.left + exileRect.width / 2 - 25) + 'px';
+      fly.style.top = (exileRect.top + exileRect.height / 2 - 35) + 'px';
+      fly.style.width = '50px';
+      fly.style.height = '70px';
+      fly.style.opacity = '0.5';
+    });
+    setTimeout(function() { fly.remove(); }, 600);
+  });
+}
+
+// Show AI bounty guess prominently
+function showAIGuessDisplay(guess, correct) {
+  var div = document.createElement('div');
+  div.style.cssText = 'position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);z-index:160;text-align:center;pointer-events:none;animation:skillFloatUp 2s ease forwards';
+  div.innerHTML = '<div style="font-family:Ma Shan Zheng,cursive;font-size:2.5rem;color:' + (correct ? 'var(--green)' : 'var(--red2)') + ';text-shadow:0 0 20px rgba(0,0,0,0.8)">' + guess + '</div><div style="font-size:0.8rem;color:var(--text2);margin-top:4px">' + (correct ? '猜中了！' : '猜错了') + '</div>';
+  document.body.appendChild(div);
+  setTimeout(function() { div.remove(); }, 2200);
+}
+
+// Show deck card count toast
+function showDeckToast() {
+  var existing = document.querySelector('.deck-toast');
+  if (existing) existing.remove();
+  var toast = document.createElement('div');
+  toast.className = 'deck-toast';
+  toast.style.cssText = 'position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:160;background:var(--bg2);border:1px solid var(--purple);padding:12px 24px;border-radius:10px;text-align:center;pointer-events:none;animation:fadeInOnly 0.3s ease';
+  toast.innerHTML = '<div style="font-size:0.85rem;color:var(--gold);margin-bottom:4px">牌堆</div><div style="font-size:1.5rem;color:var(--text);font-weight:700">' + G.deck.length + '</div><div style="font-size:0.7rem;color:var(--text2)">张剩余</div>';
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 1500);
+  setTimeout(function() { toast.remove(); }, 1800);
+}
+
+function showCardPreview(card) {
+  const overlay = document.getElementById('cardPreview');
+  const previewCard = document.getElementById('previewCard');
+  const previewActions = document.getElementById('previewActions');
+  const def = getCardDef(card.id);
+
+  previewCard.dataset.pts = def.pts;
+  previewCard.innerHTML = `<span class="card-pts-left">${def.pts}</span><span class="card-emoji">${def.emoji}</span><span class="card-name">${def.name}</span><span class="card-pts">${def.pts}</span><div class="card-desc">${def.desc}</div>`;
+
+  previewActions.innerHTML = '';
+
+  const human = G.players[0];
+  const isMyTurn = G.activePlayer === 0 && G.awaitingHuman;
+
+  if (G.phase === 'play' && isMyTurn) {
+    const playable = getPlayableCards(0, false);
+    const canPlay = playable.find(c => c.uid === card.uid);
+    if (canPlay) {
+      const btn = document.createElement('button');
+      btn.className = 'btn-play';
+      btn.textContent = '出牌';
+      btn.onclick = (e) => { e.stopPropagation(); closePreview(); humanPlayCard(card.uid); };
+      previewActions.appendChild(btn);
+    }
+  }
+
+  if (G.phase === 'judge-round' && G.awaitingHuman) {
+    const curJudgerIdx = G.judgingOrder[G.judgingIdx];
+    if (curJudgerIdx === 0) {
+      const playable = getPlayableCards(0, true);
+      const canJudge = playable.find(c => c.uid === card.uid);
+      if (canJudge) {
+        const btn = document.createElement('button');
+        btn.className = 'btn-judge';
+        btn.textContent = '发起审判';
+        btn.onclick = (e) => { e.stopPropagation(); closePreview(); humanJudge(card.uid); };
+        previewActions.appendChild(btn);
+      }
+    }
+  }
+
+  overlay.classList.add('show');
+
+  // Tap background to dismiss
+  overlay.onclick = (e) => {
+    if (e.target === overlay) {
+      closePreview();
+    }
+  };
+}
+
+function closePreview() {
+  const overlay = document.getElementById('cardPreview');
+  overlay.classList.remove('show');
+  G.selectedCardUid = null;
+  renderHand();
+}
+
+function renderActions() {
+  const bar = document.getElementById('actionBar');
+  bar.innerHTML = '';
+
+  if (G.phase === 'gameover') return;
+
+  const human = G.players[0];
+  if (human.eliminated) return;
+
+  // Only show skip button during judge-round (play/judge are now in preview)
+  if (G.phase === 'judge-round' && G.awaitingHuman) {
+    const curJudgerIdx = G.judgingOrder[G.judgingIdx];
+    if (curJudgerIdx === 0) {
+      const skipBtn = document.createElement('button');
+      skipBtn.className = 'btn-skip';
+      skipBtn.textContent = '跳过';
+      skipBtn.onclick = () => humanSkip();
+      bar.appendChild(skipBtn);
+
+      const hint = document.createElement('span');
+      hint.style.cssText = 'font-size:0.72rem;color:var(--text2);align-self:center;margin-left:4px';
+      hint.textContent = '或点击手牌发起审判';
+      bar.appendChild(hint);
+    }
+  }
+
+  if (G.phase === 'play' && G.activePlayer === 0 && G.awaitingHuman) {
+    const hint = document.createElement('span');
+    hint.style.cssText = 'font-size:0.8rem;color:var(--text2);padding:8px';
+    hint.textContent = '点击手牌选择出牌';
+    bar.appendChild(hint);
+  }
+}
+
+function renderLog() {
+  // Update summary line
+  const summaryText = document.getElementById('logSummaryText');
+  if (summaryText && G.log.length > 0) {
+    // Strip HTML for summary display
+    const last = G.log[G.log.length - 1];
+    summaryText.innerHTML = last;
+  }
+  // Update fullscreen log body if open
+  const fullBody = document.getElementById('logFullBody');
+  if (fullBody) {
+    const recent = G.log.slice(-100);
+    fullBody.innerHTML = recent.map(l => '<div class="log-entry">' + l + '</div>').join('');
+    fullBody.scrollTop = fullBody.scrollHeight;
+  }
+  // Also update hidden log area for compatibility
+  const area = document.getElementById('logArea');
+  if (area) {
+    const recent = G.log.slice(-50);
+    area.innerHTML = recent.map(l => '<div class="log-entry">' + l + '</div>').join('');
+    area.scrollTop = area.scrollHeight;
+  }
+}
+
+function showWinner(player) {
+  // Clear any lingering overlays
+  document.getElementById('clickContinue').classList.remove('show');
+  G._clickCallback = null;
+  clearSave();
+  recordGameResult(player.isHuman);
+
+  const overlay = document.getElementById('winOverlay');
+  const orb = document.getElementById('winOrb');
+  const title = document.getElementById('winTitle');
+  const sub = document.getElementById('winSub');
+  const cont = document.getElementById('winContinue');
+  const statsDiv = document.getElementById('winStats');
+  const replayBtn = document.getElementById('replayBtn');
+
+  // Reset
+  title.textContent = '';
+  title.style.animation = 'none';
+  sub.textContent = '';
+  sub.style.animation = 'none';
+  cont.style.animation = 'none';
+  cont.style.opacity = '0';
+  statsDiv.className = 'win-stats';
+  statsDiv.innerHTML = '';
+  replayBtn.className = 'win-replay-btn';
+  orb.style.display = 'none';
+
+  overlay.classList.add('show');
+  if (player.isHuman) playWin(); else playLose();
+
+  // Stage 1: orb appears
+  setTimeout(function() {
+    orb.style.display = 'block';
+    orb.style.left = '50%';
+    orb.style.top = '50%';
+    orb.style.transform = 'translate(-50%,-50%) scale(0)';
+    orb.style.animation = 'orbExpand 0.8s ease forwards';
+  }, 100);
+
+  // Stage 2: orb fades, title appears
+  setTimeout(function() {
+    orb.style.animation = 'orbFly 0.5s ease forwards';
+    title.textContent = player.isHuman ? '你赢了！' : player.name + ' 获胜！';
+    title.style.animation = 'winTextIn 0.5s ease forwards';
+    sub.textContent = player.isHuman ? '审判日的胜利者！' : '下次再接再厉...';
+    sub.style.animation = 'winTextIn 0.5s ease 0.3s forwards';
+  }, 900);
+
+  // Stage 3: "click to continue" appears
+  setTimeout(function() {
+    cont.style.animation = 'winTextIn 0.5s ease forwards';
+  }, 1800);
+
+  // Stage 4: click handler for stats
+  var clickPhase = 0;
+  function handleWinClick(e) {
+    if (e) e.preventDefault();
+    if (clickPhase === 0) {
+      // Show stats
+      clickPhase = 1;
+      cont.style.display = 'none';
+      var diffNames = {easy:'简单',medium:'中等',hard:'困难'};
+      statsDiv.innerHTML = '<div>出牌总数: <span>' + (G.stats.cardsPlayed || 0) + '</span></div>'
+        + '<div>总回合数: <span>' + (G.stats.roundsPlayed || 0) + '</span></div>'
+        + '<div>AI对手数: <span>' + (G.stats.aiCount || 0) + '</span></div>'
+        + '<div>难度: <span>' + (diffNames[G.stats.difficulty] || G.stats.difficulty) + '</span></div>';
+      statsDiv.classList.add('show');
+
+      setTimeout(function() {
+        replayBtn.classList.add('show');
+      }, 500);
+    }
+  }
+  var _winHandled = false;
+  function winTapHandler(e) {
+    if (e) e.preventDefault();
+    if (_winHandled) { _winHandled = false; return; }
+    handleWinClick(e);
+  }
+  function winTouchHandler(e) {
+    e.preventDefault();
+    if (_winHandled) return;
+    _winHandled = true;
+    handleWinClick(e);
+    setTimeout(function() { _winHandled = false; }, 300);
+  }
+  overlay.onclick = winTapHandler;
+  overlay.ontouchend = winTouchHandler;
+
+  // Replay button returns to lobby
+  var _replayHandled = false;
+  function doReplay(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    overlay.classList.remove('show');
+    overlay.onclick = null;
+    overlay.ontouchend = null;
+    document.getElementById('game').classList.remove('active');
+    document.getElementById('lobby').classList.add('active');
+    clearJudgmentEffects();
+    stopBGMNodes();
+    bgmPlaying = false;
+    startLobbyBGM();
+    updateLobbyStats();
+  }
+  replayBtn.onclick = function(e) {
+    if (_replayHandled) { _replayHandled = false; return; }
+    doReplay(e);
+  };
+  replayBtn.ontouchend = function(e) {
+    e.preventDefault();
+    if (_replayHandled) return;
+    _replayHandled = true;
+    doReplay(e);
+    setTimeout(function() { _replayHandled = false; }, 300);
+  };
+}
+
+// ==================== LOBBY BGM (Ambient) ====================
+let lobbyBgmPlaying = false;
+let lobbyBgmNodes = null;
+let lobbyBgmTimer = null;
+
+function startLobbyBGM() {
+  try {
+    if (!ensureAudio()) return;
+    if (lobbyBgmNodes) stopLobbyBGM();
+
+    const master = audioCtx.createGain();
+    master.gain.value = globalVolume;
+    master.connect(audioCtx.destination);
+
+    const allOscs = [];
+
+    // Pad: two detuned saws through low-pass for warmth (Am chord: A2 + E3)
+    const pad1 = audioCtx.createOscillator();
+    const pad2 = audioCtx.createOscillator();
+    const pad3 = audioCtx.createOscillator();
+    pad1.type = 'sawtooth'; pad1.frequency.value = 110;   // A2
+    pad2.type = 'sawtooth'; pad2.frequency.value = 110.8;  // slight detune
+    pad3.type = 'sawtooth'; pad3.frequency.value = 164.8;  // E3
+    const padFilter = audioCtx.createBiquadFilter();
+    padFilter.type = 'lowpass'; padFilter.frequency.value = 500; padFilter.Q.value = 1;
+    const padGain = audioCtx.createGain();
+    padGain.gain.value = 0.12;
+    pad1.connect(padFilter); pad2.connect(padFilter); pad3.connect(padFilter);
+    padFilter.connect(padGain); padGain.connect(master);
+    pad1.start(); pad2.start(); pad3.start();
+    allOscs.push(pad1, pad2, pad3);
+
+    // Slow filter sweep on pad
+    const padLfo = audioCtx.createOscillator();
+    const padLfoGain = audioCtx.createGain();
+    padLfo.type = 'sine'; padLfo.frequency.value = 0.08;
+    padLfoGain.gain.value = 300;
+    padLfo.connect(padLfoGain); padLfoGain.connect(padFilter.frequency);
+    padLfo.start();
+    allOscs.push(padLfo);
+
+    // Sub bass: gentle sine at A1
+    const sub = audioCtx.createOscillator();
+    const subGain = audioCtx.createGain();
+    sub.type = 'sine'; sub.frequency.value = 55;
+    subGain.gain.value = 0.15;
+    sub.connect(subGain); subGain.connect(master);
+    sub.start();
+    allOscs.push(sub);
+
+    // Melodic arpeggiation: Am pentatonic (A C D E G) in higher octave
+    const melodyNotes = [440, 523.3, 587.3, 659.3, 784, 659.3, 587.3, 523.3];
+    let melIdx = 0;
+    const BPM = 60;
+    const beat = 60 / BPM;
+
+    function scheduleMelNote(t) {
+      const note = melodyNotes[melIdx % melodyNotes.length];
+      melIdx++;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const f = audioCtx.createBiquadFilter();
+      o.type = 'sine';
+      o.frequency.value = note;
+      f.type = 'lowpass'; f.frequency.value = 3000; f.Q.value = 0.5;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.14, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, t + beat * 1.8);
+      o.connect(f); f.connect(g); g.connect(master);
+      o.onended = () => { try { g.disconnect(); f.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + beat * 2);
+    }
+
+    // Schedule melody loop
+    let nextNoteTime = audioCtx.currentTime + 0.5;
+    function scheduleAhead() {
+      while (nextNoteTime < audioCtx.currentTime + 4) {
+        scheduleMelNote(nextNoteTime);
+        nextNoteTime += beat;
+      }
+    }
+    scheduleAhead();
+    lobbyBgmTimer = setInterval(() => {
+      if (!lobbyBgmPlaying) return;
+      try { scheduleAhead(); } catch(e) {}
+    }, 500);
+
+    lobbyBgmNodes = { master, oscs: allOscs, extra: [padFilter, padGain, padLfoGain, subGain] };
+    lobbyBgmPlaying = true;
+  } catch(e) { console.log('Lobby BGM error:', e); }
+}
+
+function stopLobbyBGM() {
+  if (lobbyBgmTimer) { clearInterval(lobbyBgmTimer); lobbyBgmTimer = null; }
+  if (!lobbyBgmNodes) return;
+  try {
+    lobbyBgmNodes.oscs.forEach(o => { try { o.stop(); } catch(e) {} });
+    lobbyBgmNodes.master.disconnect();
+  } catch(e) {}
+  lobbyBgmNodes = null;
+  lobbyBgmPlaying = false;
+}
+
+// ==================== BGM (Procedural Battle Music) ====================
+var globalVolume = parseFloat(localStorage.getItem('jd_volume') || '0.6');
+let bgmPlaying = false;
+let bgmNodes = null;
+let bgmTimer = null;
+
+function startBGM() {
+  try {
+    if (!ensureAudio()) return;
+    if (bgmNodes) { stopBGMNodes(); }
+    const master = audioCtx.createGain();
+    master.gain.value = globalVolume;
+    master.connect(audioCtx.destination);
+
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.ratio.value = 8;
+    comp.connect(master);
+
+    const BPM = 130, beat = 60 / BPM;
+    const allOscs = [];
+    const extraNodes = [comp];
+
+    // Noise buffers
+    const nBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.08, audioCtx.sampleRate);
+    const nD = nBuf.getChannelData(0);
+    for (let i = 0; i < nD.length; i++) nD[i] = Math.random() * 2 - 1;
+
+    const clBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.04, audioCtx.sampleRate);
+    const clD = clBuf.getChannelData(0);
+    for (let i = 0; i < clD.length; i++) clD[i] = Math.random() * 2 - 1;
+
+    // === CHORD PROGRESSION: Cm → Ab → Eb → Bb ===
+    const chords = [
+      { root: 65.4, notes: [130.8, 155.6, 196],   bass: [65.4, 0, 65.4, 77.8, 82.4, 0, 73.4, 0] },
+      { root: 51.9, notes: [104.0, 130.8, 155.6],  bass: [51.9, 0, 51.9, 65.4, 77.8, 0, 65.4, 0] },
+      { root: 77.8, notes: [155.6, 196, 233.1],     bass: [77.8, 0, 77.8, 82.4, 98, 0, 82.4, 0] },
+      { root: 58.3, notes: [116.5, 146.8, 174.6],   bass: [58.3, 0, 58.3, 65.4, 73.4, 0, 65.4, 0] }
+    ];
+
+    const melodies = [
+      [523.3, 622.3, 784, 932.3, 1046.5, 932.3, 784, 622.3],
+      [415.3, 523.3, 622.3, 784, 622.3, 523.3, 415.3, 523.3],
+      [622.3, 784, 932.3, 1046.5, 932.3, 784, 622.3, 784],
+      [466.2, 523.3, 622.3, 784, 622.3, 523.3, 466.2, 392]
+    ];
+
+    // --- Percussion ---
+    function kick(t) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(135, t);
+      o.frequency.exponentialRampToValueAtTime(32, t + 0.1);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      o.connect(g); g.connect(comp);
+      o.onended = () => { try { g.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + 0.2);
+    }
+
+    function snare(t) {
+      const n = audioCtx.createBufferSource(); n.buffer = nBuf;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.4, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 3500; bp.Q.value = 0.8;
+      n.connect(bp); bp.connect(g); g.connect(comp);
+      n.onended = () => { try { g.disconnect(); bp.disconnect(); } catch(e) {} };
+      n.start(t); n.stop(t + 0.1);
+    }
+
+    function clap(t) {
+      const n = audioCtx.createBufferSource(); n.buffer = clBuf;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 0.6;
+      n.connect(bp); bp.connect(g); g.connect(comp);
+      n.onended = () => { try { g.disconnect(); bp.disconnect(); } catch(e) {} };
+      n.start(t); n.stop(t + 0.07);
+    }
+
+    function hat(t, v) {
+      const n = audioCtx.createBufferSource(); n.buffer = nBuf;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 9000;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(v, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+      n.connect(hp); hp.connect(g); g.connect(comp);
+      n.onended = () => { try { g.disconnect(); hp.disconnect(); } catch(e) {} };
+      n.start(t); n.stop(t + 0.04);
+    }
+
+    function openHat(t) {
+      const n = audioCtx.createBufferSource(); n.buffer = nBuf;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 7000;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.18, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      n.connect(hp); hp.connect(g); g.connect(comp);
+      n.onended = () => { try { g.disconnect(); hp.disconnect(); } catch(e) {} };
+      n.start(t); n.stop(t + 0.13);
+    }
+
+    function fillRoll(t) {
+      for (let i = 0; i < 4; i++) {
+        const ft = t + i * beat * 0.25;
+        snare(ft);
+        hat(ft, 0.15 + i * 0.05);
+      }
+    }
+
+    // --- Bass ---
+    function bass(t, note) {
+      if (note === 0) return;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), f = audioCtx.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = note;
+      f.type = 'lowpass'; f.frequency.value = 380; f.Q.value = 6;
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + beat * 0.7);
+      o.connect(f); f.connect(g); g.connect(comp);
+      o.onended = () => { try { g.disconnect(); f.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + beat * 0.75);
+    }
+
+    // --- Melody with delay ---
+    const delayNode = audioCtx.createDelay(1.0);
+    delayNode.delayTime.value = beat * 0.75;
+    const delayFb = audioCtx.createGain();
+    delayFb.gain.value = 0.3;
+    const delayWet = audioCtx.createGain();
+    delayWet.gain.value = 0.15;
+    delayNode.connect(delayFb);
+    delayFb.connect(delayNode);
+    delayNode.connect(delayWet);
+    delayWet.connect(comp);
+    extraNodes.push(delayNode, delayFb, delayWet);
+
+    const melIdx = [0, 0, 0, 0];
+    function melody(t, chordIdx) {
+      const mel = melodies[chordIdx];
+      const note = mel[melIdx[chordIdx] % mel.length];
+      melIdx[chordIdx]++;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), f = audioCtx.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.value = note;
+      f.type = 'lowpass'; f.frequency.value = 2800; f.Q.value = 1;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + beat * 0.85);
+      o.connect(f); f.connect(g);
+      g.connect(comp);
+      g.connect(delayNode);
+      o.onended = () => { try { g.disconnect(); f.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + beat);
+    }
+
+    // --- Suspense texture ---
+    function suspenseTone(t, freq) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.04, t + beat * 2);
+      g.gain.linearRampToValueAtTime(0.001, t + beat * 4);
+      o.connect(g); g.connect(comp);
+      o.onended = () => { try { g.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + beat * 4 + 0.01);
+    }
+
+    // --- Pad per bar (follows chord) ---
+    function padChord(t, chordObj, dur) {
+      const cNotes = chordObj.notes;
+      for (let n = 0; n < cNotes.length; n++) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain(), f = audioCtx.createBiquadFilter();
+        o.type = 'sawtooth'; o.frequency.value = cNotes[n];
+        if (n === 1) o.detune.value = 8;
+        if (n === 2) o.detune.value = -6;
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(350, t);
+        f.frequency.linearRampToValueAtTime(600, t + dur * 0.5);
+        f.frequency.linearRampToValueAtTime(350, t + dur);
+        f.Q.value = 1.5;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.06, t + 0.15);
+        g.gain.setValueAtTime(0.06, t + dur - 0.15);
+        g.gain.linearRampToValueAtTime(0.001, t + dur);
+        o.connect(f); f.connect(g); g.connect(comp);
+        o.onended = () => { try { g.disconnect(); f.disconnect(); } catch(e) {} };
+        o.start(t); o.stop(t + dur + 0.01);
+      }
+    }
+
+    // --- Rhythmic stab ---
+    function stab(t, chordObj) {
+      const freq = chordObj.notes[0] * 2;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o.connect(g); g.connect(comp);
+      o.onended = () => { try { g.disconnect(); } catch(e) {} };
+      o.start(t); o.stop(t + 0.07);
+    }
+
+    // === SCHEDULING ===
+    let barN = 0;
+    const loopLen = beat * 8;
+
+    function scheduleBar(st) {
+      const chordIdx = barN % 4;
+      const chord = chords[chordIdx];
+      const bassLine = chord.bass;
+      const barDur = beat * 8;
+
+      padChord(st, chord, barDur);
+
+      if (barN % 4 === 0) suspenseTone(st, 1864);
+      if (barN % 4 === 2) suspenseTone(st, 1568);
+
+      for (let i = 0; i < 8; i++) {
+        const t = st + i * beat;
+
+        if (barN % 2 === 0) {
+          if (i === 0 || i === 2 || i === 3 || i === 5 || i === 7) kick(t);
+        } else {
+          if (i === 0 || i === 1 || i === 3 || i === 4 || i === 6) kick(t);
+        }
+
+        if (i === 2 || i === 6) snare(t);
+        if (i === 1 || i === 5) clap(t + beat * 0.5);
+
+        hat(t + beat * 0.5, 0.2);
+        if (i % 2 === 0) hat(t, 0.28);
+        if (barN % 2 === 1 && i === 3) openHat(t + beat * 0.5);
+        if (i === 7 && barN % 4 === 3) openHat(t);
+
+        bass(t, bassLine[i]);
+
+        if (i % 2 === 0) melody(t, chordIdx);
+        if (barN % 2 === 1 && (i === 1 || i === 5)) melody(t, chordIdx);
+
+        if (i === 0 || i === 4) stab(t + beat * 0.25, chord);
+      }
+
+      if (barN % 4 === 3) fillRoll(st + beat * 7);
+
+      barN++;
+    }
+
+    let nextBarTime = audioCtx.currentTime + 0.05;
+    scheduleBar(nextBarTime);
+    nextBarTime += loopLen;
+    scheduleBar(nextBarTime);
+    nextBarTime += loopLen;
+
+    bgmTimer = setInterval(function() {
+      if (!bgmPlaying) return;
+      try {
+        if (audioCtx.currentTime > nextBarTime - loopLen) {
+          scheduleBar(nextBarTime);
+          nextBarTime += loopLen;
+        }
+      } catch(e) {}
+    }, 200);
+
+    bgmNodes = {
+      master: master,
+      oscs: allOscs,
+      extra: extraNodes
+    };
+    bgmPlaying = true;
+    renderUtilityBar();
+  } catch(e) { console.log('BGM error:', e); }
+}
+
+function stopBGMNodes() {
+  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  if (!bgmNodes) return;
+  try {
+    bgmNodes.oscs.forEach(function(o) { try { o.stop(); } catch(e) {} });
+    bgmNodes.master.disconnect();
+  } catch(e) {}
+  bgmNodes = null;
+}
+
+function toggleBGM() {
+  if (bgmPlaying) {
+    stopBGMNodes();
+    bgmPlaying = false;
+  } else {
+    startBGM();
+  }
+  renderUtilityBar();
+}
+
+// ==================== LOADING SCREEN ====================
+(function() {
+  var loadBar = document.getElementById('loadBar');
+  var loadPercent = document.getElementById('loadPercent');
+  var loadTips = document.getElementById('loadTips');
+  var loadEnterBtn = document.getElementById('loadEnterBtn');
+  var loadScreen = document.getElementById('loadScreen');
+
+  if (!loadScreen || !loadBar) return; // safety
+
+  var tips = [
+    '胆小鬼克制所有高点数牌...',
+    '僵尸会限制你的出牌选择...',
+    '赏金猎人猜中点数可直接获胜...',
+    '流氓能无效化对手一切技能...',
+    '表演家能复制对手的技能...',
+    '行尸走肉会赖在对手手里...',
+    '恶魔获胜后可以转移不利牌...',
+    '牌堆耗尽时流放区会重新洗入...',
+    '守夜人无论胜负都不用抽牌...',
+    '第一个清空手牌的人获胜...',
+    '领主获胜后可额外流放一张手牌...',
+  ];
+
+  var progress = 0;
+  var tipIdx = 0;
+  var loadDone = false;
+  var dismissed = false;
+  loadTips.textContent = tips[0];
+  loadTips.style.transition = 'opacity 0.4s';
+
+  // Dedicated tip rotation timer - change tip every 3 seconds
+  var tipTimer = setInterval(function() {
+    tipIdx = (tipIdx + 1) % tips.length;
+    loadTips.style.opacity = '0';
+    setTimeout(function() {
+      loadTips.textContent = tips[tipIdx];
+      loadTips.style.opacity = '1';
+    }, 400);
+  }, 3000);
+
+  var loadInterval = setInterval(function() {
+    progress += 1.5 + Math.random() * 2.5;
+    if (progress >= 100) progress = 100;
+    loadBar.style.width = progress + '%';
+    loadPercent.textContent = Math.floor(progress) + '%';
+
+    if (progress >= 100) {
+      clearInterval(loadInterval);
+      clearInterval(tipTimer);
+      loadDone = true;
+      loadPercent.textContent = '加载完成';
+      // Show last tip for a moment before hiding
+      setTimeout(function() {
+        loadTips.style.opacity = '0';
+        setTimeout(function() { loadTips.style.display = 'none'; }, 400);
+        loadEnterBtn.classList.add('show');
+      }, 800);
+    }
+  }, 100);
+
+  function dismissLoadScreen(e) {
+    if (dismissed) return;
+    if (!loadDone) return; // must wait for bar to finish
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    dismissed = true;
+
+    // Init audio on this user gesture
+    try {
+      if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().then(function() { startLobbyBGM(); });
+      } else {
+        startLobbyBGM();
+      }
+    } catch(ex) {}
+
+    // Immediately kill the loading screen
+    loadScreen.style.pointerEvents = 'none';
+    loadScreen.style.transition = 'opacity 0.4s';
+    loadScreen.style.opacity = '0';
+    // Show lobby immediately
+    document.getElementById('lobby').classList.add('active');
+    updateLobbyStats();
+    setTimeout(function() {
+      loadScreen.style.display = 'none';
+    }, 450);
+  }
+
+  // Listen on the button only — no auto-dismiss
+  addTap(loadEnterBtn, dismissLoadScreen);
+  // Also allow clicking anywhere on screen, but ONLY after load completes
+  loadScreen.addEventListener('click', function(e) { if (loadDone) dismissLoadScreen(e); });
+  loadScreen.addEventListener('touchend', function(e) { if (loadDone) dismissLoadScreen(e); });
+})();
+
+// ==================== TUTORIAL ====================
+var TUTORIAL_STEPS = [
+  { text: '欢迎来到审判日！你的目标是第一个清空手牌获胜。', target: null },
+  { text: '这是你的手牌。点击可以展开查看所有卡牌。', target: '#handArea' },
+  { text: '轮到你时，选择一张牌面朝下打出到场上。', target: '#arenaLeft' },
+  { text: '其他玩家可以选择发起审判，或者跳过。', target: '#arenaRight' },
+  { text: '审判时双方翻牌比较点数，点数高的一方获胜！', target: '#arena' },
+  { text: '输的一方要额外抽一张牌作为惩罚。', target: null },
+  { text: '每张卡牌都有独特技能，善用它们是取胜的关键！', target: null },
+  { text: '你可以点击牌堆查看剩余数量，点击流放堆查看已流放的牌。', target: '.pile-wrap-deck' },
+  { text: '准备好了吗？开始你的第一场审判吧！', target: null },
+];
+
+var tutorialStep = 0;
+var tutorialActive = false;
+
+function startTutorial() {
+  tutorialActive = true;
+  tutorialStep = 0;
+  showTutorialStep();
+}
+
+function showTutorialStep() {
+  var overlay = document.getElementById('tutorialOverlay');
+  var box = document.getElementById('tutBox');
+  var text = document.getElementById('tutText');
+  var step = document.getElementById('tutStep');
+  var spot = document.getElementById('tutSpotlight');
+
+  if (tutorialStep >= TUTORIAL_STEPS.length) {
+    endTutorial();
+    return;
+  }
+
+  overlay.classList.add('show');
+  var s = TUTORIAL_STEPS[tutorialStep];
+  step.textContent = (tutorialStep + 1) + ' / ' + TUTORIAL_STEPS.length;
+  text.textContent = s.text;
+
+  if (tutorialStep === TUTORIAL_STEPS.length - 1) {
+    document.getElementById('tutNext').textContent = '开始游戏';
+  } else {
+    document.getElementById('tutNext').textContent = '下一步';
+  }
+
+  if (s.target) {
+    var el = document.querySelector(s.target);
+    if (el) {
+      var rect = el.getBoundingClientRect();
+      spot.style.left = (rect.left - 6) + 'px';
+      spot.style.top = (rect.top - 6) + 'px';
+      spot.style.width = (rect.width + 12) + 'px';
+      spot.style.height = (rect.height + 12) + 'px';
+      spot.style.opacity = '1';
+    } else {
+      spot.style.opacity = '0';
+    }
+  } else {
+    spot.style.opacity = '0';
+  }
+}
+
+function endTutorial() {
+  tutorialActive = false;
+  document.getElementById('tutorialOverlay').classList.remove('show');
+  try { localStorage.setItem('jd_tutorial_done', '1'); } catch(e) {}
+}
+
+// ==================== GAME INIT ====================
+(function() {
+  var startBtn = document.getElementById('startBtn');
+
+  var continueBtn = document.getElementById('continueBtn');
+  var saved = loadSavedGame();
+  if (saved && saved.phase && saved.phase !== 'gameover') {
+    continueBtn.style.display = 'block';
+    addTap(continueBtn, function() {
+      G = saved;
+      G._clickCallback = null;
+      G._handExpanded = false;
+      G._bountyResults = null;
+      G._flipGeneration = G._flipGeneration || 0;
+      G.awaitingHuman = false;
+      G.selectedCardUid = null;
+      stopLobbyBGM();
+      document.getElementById('lobby').classList.remove('active');
+      document.getElementById('game').classList.add('active');
+      startBGM();
+      renderAll();
+      startTurn();
+    });
+  }
+  updateLobbyStats();
+
+  function doStart(e) {
+    if (e) e.preventDefault();
+    playClick();
+
+    // Stop lobby BGM, start battle BGM
+    stopLobbyBGM();
+
+    var name = document.getElementById('nameInput').value.trim() || '玩家';
+    var aiCount = parseInt(document.getElementById('aiCount').value);
+    var diff = document.getElementById('aiDiff').value;
+
+    initGame(name, aiCount, diff);
+
+    document.getElementById('lobby').classList.remove('active');
+    document.getElementById('game').classList.add('active');
+
+    // Start BGM immediately in user gesture context (required by mobile browsers)
+    startBGM();
+
+    renderAll();
+    if (!localStorage.getItem('jd_tutorial_done')) {
+      startTutorial();
+      // Delay startTurn until tutorial ends
+      var waitTut = setInterval(function() {
+        if (!tutorialActive) {
+          clearInterval(waitTut);
+          setTimeout(startTurn, 500);
+        }
+      }, 200);
+    } else {
+      setTimeout(startTurn, 1000);
+    }
+  }
+  addTap(startBtn, doStart);
+
+  // Lobby buttons
+  var lobbyCollBtn = document.getElementById('lobbyCollBtn');
+  var lobbyRulesBtn = document.getElementById('lobbyRulesBtn');
+  if (lobbyCollBtn) addTap(lobbyCollBtn, function() { showCollection(); });
+  if (lobbyRulesBtn) addTap(lobbyRulesBtn, function() { showRules(); });
+
+  var tutNext = document.getElementById('tutNext');
+  var tutSkip = document.getElementById('tutSkip');
+  if (tutNext) {
+    tutNext.onclick = function() {
+      tutorialStep++;
+      showTutorialStep();
+    };
+  }
+  if (tutSkip) {
+    tutSkip.onclick = function() {
+      endTutorial();
+    };
+  }
+})();
+
+// Replay button is now handled in showWinner()
+// Legacy replay handler removed
+
+// Double-tap zoom prevention handled by CSS touch-action:manipulation
+
+// ==================== SPEECH BUBBLES ====================
+function getPlayerNode(playerIdx) {
+  return document.getElementById('playerNode' + playerIdx);
+}
+
+function clearBubble(playerIdx) {
+  var node = getPlayerNode(playerIdx);
+  if (!node) return;
+  var old = node.querySelector('.speech-bubble');
+  if (old) old.remove();
+}
+
+function clearAllBubbles() {
+  document.querySelectorAll('.speech-bubble').forEach(function(b) { b.remove(); });
+}
+
+function showBubble(playerIdx, html, cssClass, duration) {
+  var node = getPlayerNode(playerIdx);
+  if (!node) return;
+  // Remove existing bubble on this node
+  var old = node.querySelector('.speech-bubble');
+  if (old) old.remove();
+  var bubble = document.createElement('div');
+  bubble.className = 'speech-bubble ' + (cssClass || 'bubble-action');
+  bubble.innerHTML = html;
+  node.appendChild(bubble);
+  if (duration && duration > 0) {
+    setTimeout(function() {
+      bubble.classList.add('bubble-out');
+      setTimeout(function() { bubble.remove(); }, 300);
+    }, duration);
+  }
+  return bubble;
+}
+
+function showThinkingBubble(playerIdx) {
+  var label = G.players[playerIdx].isHuman ? '你的回合' : '思考中';
+  return showBubble(playerIdx, '<div class="bubble-dots"><span></span><span></span><span></span></div><div style="font-size:0.65rem;margin-top:2px;color:var(--text2)">' + label + '</div>', 'bubble-thinking', 0);
+}
+
+function showActionBubble(playerIdx, text, cssClass, duration) {
+  return showBubble(playerIdx, text, cssClass || 'bubble-action', duration || 2500);
+}
+
+// ==================== SKILL FLOAT ====================
+function showSkillFloat(text) {
+  var arena = document.getElementById('arena');
+  if (!arena) return;
+  var el = document.createElement('div');
+  el.className = 'skill-float';
+  el.textContent = text;
+  arena.appendChild(el);
+  setTimeout(function() { el.remove(); }, 1600);
+}
+
+// ==================== ROUND ANNOUNCEMENT ====================
+function showRoundAnnounce(roundNum, starterName) {
+  var board = document.getElementById('circleBoard');
+  if (!board) board = document.getElementById('game');
+  var ann = document.createElement('div');
+  ann.className = 'round-announce';
+  ann.innerHTML = '<div class="ra-round">第' + roundNum + '回合</div><div class="ra-starter">由 ' + starterName + ' 开始</div>';
+  board.appendChild(ann);
+  setTimeout(function() { ann.remove(); }, 1600);
+}
+
+// ==================== LOG SUMMARY ====================
+(function() {
+  var summary = document.getElementById('logSummary');
+  if (!summary) return;
+  function openLogFull(e) {
+    if (e) e.preventDefault();
+    var fs = document.getElementById('logFullscreen');
+    // Populate
+    var body = document.getElementById('logFullBody');
+    if (G && G.log) {
+      body.innerHTML = G.log.map(function(l) { return '<div class="log-entry">' + l + '</div>'; }).join('');
+    }
+    fs.classList.add('show');
+    setTimeout(function() { body.scrollTop = body.scrollHeight; }, 50);
+  }
+  summary.addEventListener('click', openLogFull);
+  summary.addEventListener('touchend', openLogFull);
+
+  var closeBtn = document.getElementById('logFullClose');
+  if (closeBtn) {
+    function closeLogFull(e) {
+      if (e) e.preventDefault();
+      document.getElementById('logFullscreen').classList.remove('show');
+    }
+    closeBtn.addEventListener('click', closeLogFull);
+    closeBtn.addEventListener('touchend', closeLogFull);
+  }
+})();
+
+// ==================== SURRENDER ====================
+function showSurrender() {
+  if (G.phase === 'gameover') return;
+  document.getElementById('surrenderModal').classList.add('show');
+}
+
+function closeSurrender() {
+  document.getElementById('surrenderModal').classList.remove('show');
+}
+
+function confirmSurrender() {
+  document.getElementById('surrenderModal').classList.remove('show');
+  document.getElementById('clickContinue').classList.remove('show');
+  document.getElementById('modalBounty').classList.remove('show');
+  document.getElementById('modalShepherd').classList.remove('show');
+  document.getElementById('modalLord').classList.remove('show');
+  document.getElementById('modalDemon').classList.remove('show');
+  document.getElementById('cardPreview').classList.remove('show');
+  G._clickCallback = null;
+  G.phase = 'gameover';
+  stopBGMNodes();
+  bgmPlaying = false;
+  addLog(`<span class="red">玩家 投降了！</span>`);
+  playLose();
+  // Show lobby after a short delay
+  setTimeout(function() {
+    document.getElementById('game').classList.remove('active');
+    document.getElementById('lobby').classList.add('active');
+    clearJudgmentEffects();
+    startLobbyBGM();
+  }, 1500);
+}
+
+// ==================== COLLECTION & RULES ====================
+const TOTAL_CARDS = 40;
+
+function showExile() {
+  const panel = document.getElementById('exilePanel');
+  const body = document.getElementById('exileBody');
+  body.innerHTML = '';
+  if (G.exile.length === 0) {
+    body.innerHTML = '<p style="text-align:center;color:var(--text2);padding:20px">流放区暂无卡牌</p>';
+  } else {
+    const ptsColors = PTS_COLORS;
+    const bgColors = BG_COLORS;
+    // Group by card id
+    const counts = {};
+    for (const c of G.exile) {
+      counts[c.id] = (counts[c.id] || 0) + 1;
+    }
+    for (const id in counts) {
+      const d = getCardDef(id);
+      const item = document.createElement('div');
+      item.className = 'coll-card';
+      item.innerHTML = '<div class="coll-card-icon" style="border-color:' + ptsColors[d.pts] + ';background:' + bgColors[d.pts] + '"><span class="ce">' + d.emoji + '</span><span class="cn">' + d.name + '</span></div><div class="coll-card-info"><div class="ci-top"><span class="ci-name">' + d.name + '</span><span class="ci-pts">' + d.pts + '点</span></div><div class="ci-meta"><span>已流放: ' + counts[id] + '/' + d.count + '</span></div><div class="ci-desc">' + d.desc + '</div></div>';
+      body.appendChild(item);
+    }
+  }
+  panel.classList.add('show');
+}
+
+function showCollection() {
+  const panel = document.getElementById('collectionPanel');
+  const body = panel.querySelector('.overlay-body');
+  body.innerHTML = '';
+  CARD_DEFS.forEach(d => {
+    const prob = ((d.count / TOTAL_CARDS) * 100).toFixed(1);
+    const ptsColors = PTS_COLORS;
+    const bgColors = BG_COLORS;
+    const item = document.createElement('div');
+    item.className = 'coll-card';
+    item.innerHTML = `<div class="coll-card-icon" style="border-color:${ptsColors[d.pts]};background:${bgColors[d.pts]}"><span class="ce">${d.emoji}</span><span class="cn">${d.name}</span></div><div class="coll-card-info"><div class="ci-top"><span class="ci-name">${d.name}</span><span class="ci-pts">${d.pts}点</span></div><div class="ci-meta"><span>数量: ${d.count}/${TOTAL_CARDS}</span><span>概率: ${prob}%</span></div><div class="ci-desc">${d.desc}</div></div>`;
+    body.appendChild(item);
+  });
+  panel.classList.add('show');
+}
+
+function showRules() {
+  document.getElementById('rulesPanel').classList.add('show');
+}
+
+function closeOverlay(id) {
+  document.getElementById(id).classList.remove('show');
+}
+</script>
+
+<!-- Exile Panel -->
+<div id="exilePanel" class="overlay-panel">
+  <div class="overlay-header">
+    <h2>流放区</h2>
+    <button class="overlay-close" onclick="closeOverlay('exilePanel')">关闭</button>
+  </div>
+  <div class="overlay-body" id="exileBody"></div>
+</div>
+
+<!-- Collection Panel -->
+<div id="collectionPanel" class="overlay-panel">
+  <div class="overlay-header">
+    <h2>📖 卡牌图鉴</h2>
+    <button class="overlay-close" onclick="closeOverlay('collectionPanel')">关闭</button>
+  </div>
+  <div class="overlay-body"></div>
+</div>
+
+<!-- Rules Panel -->
+<div id="rulesPanel" class="overlay-panel">
+  <div class="overlay-header">
+    <h2>📜 游戏规则</h2>
+    <button class="overlay-close" onclick="closeOverlay('rulesPanel')">关闭</button>
+  </div>
+  <div class="overlay-body">
+    <div class="rules-section">
+      <h3>⚖️ 基本信息</h3>
+      <ul>
+        <li><span class="rules-highlight">玩家人数:</span> 3~5人</li>
+        <li><span class="rules-highlight">牌库:</span> 40张共享牌，15种角色</li>
+        <li><span class="rules-highlight">起始手牌:</span> 每人4张</li>
+        <li><span class="rules-highlight">胜利条件:</span> 第一个打空手牌的玩家获胜</li>
+        <li><span class="rules-highlight">牌堆耗尽:</span> 流放区的牌自动洗入牌堆继续游戏</li>
+      </ul>
+    </div>
+
+    <div class="rules-section">
+      <h3>🔄 回合流程</h3>
+      <ol>
+        <li>当前玩家选择1张手牌<span class="rules-highlight">面朝下</span>打出到审判区</li>
+        <li>其他玩家按顺序可以选择<span class="rules-highlight">跳过</span>或<span class="rules-highlight">发起审判</span></li>
+        <li><b>若所有人跳过：</b>该牌被<span class="rules-highlight">流放</span>（移出游戏）。若是囚犯牌，所有玩家各抽1张。下一轮仍由该玩家开始</li>
+        <li><b>若有人发起审判：</b>审判者从手中打出1张牌<span class="rules-highlight">面朝上</span>，原面朝下的牌翻开</li>
+        <li>比较双方点数并触发技能，决出胜负</li>
+        <li>两张审判牌均被流放</li>
+        <li><span class="rules-highlight">败者</span>从牌堆抽1张；<span class="rules-highlight">平局</span>双方各抽1张；<span class="rules-highlight">胜者</span>无惩罚</li>
+        <li>下一轮由<span class="rules-highlight">审判发起者</span>开始出牌</li>
+      </ol>
+    </div>
+
+    <div class="rules-section">
+      <h3>⚔️ 胜负判定</h3>
+      <ul>
+        <li>默认规则：<span class="rules-highlight">点数高者获胜</span>，点数相同为平局</li>
+        <li>部分卡牌技能可改变胜负结果（如胆小鬼、士兵）</li>
+        <li>技能在审判阶段自动触发，无需手动操作</li>
+        <li>技能优先级高于点数比较（先结算技能，再看点数）</li>
+      </ul>
+    </div>
+
+    <div class="rules-section">
+      <h3>🃏 全部卡牌（15种 · 共40张）</h3>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">行尸走肉</span> · 0点 · 1张
+        <br>被审判时，对手必须将此牌加入自己手牌。双方无抽牌惩罚。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">囚犯</span> · 2点 · 2张
+        <br>被流放时（全员跳过），所有玩家各抽1张牌。参与审判时无特殊技能。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">小偷</span> · 2点 · 2张
+        <br>审判时，小偷玩家将对手的牌拿入自己手中，小偷牌被流放。双方无抽牌惩罚。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">胆小鬼</span> · 2点 · 3张
+        <br>若对手点数 > 5，胆小鬼获胜（以弱胜强）。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">表演家</span> · 2点 · 3张
+        <br>复制对手的技能并以更高优先级使用。注意：守夜人的"不抽牌"是卡牌本身属性，无法被复制。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">牧羊人</span> · 3点 · 3张
+        <br>审判失败时，抽3张牌（而非1张），从中选择1张保留，其余2张流放。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">流氓</span> · 3点 · 3张
+        <br>无效化对手的技能效果，使审判变为纯点数比较。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">佣兵</span> · 4点 · 4张
+        <br>若对手点数 > 5，佣兵失败时不需要抽牌（免除惩罚）。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">士兵</span> · 5点 · 5张
+        <br>若对手也是5点，则手牌数少的一方获胜。手牌数相同则为平局。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">僵尸</span> · 5点 · 2张
+        <br><span class="rules-highlight">【被动】</span>僵尸在手中时，你不能打出点数 ≤ 3 的牌（包括面朝下出牌和发起审判）。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">美杜莎</span> · 6点 · 2张
+        <br>进入审判时，所有玩家（包括对战双方）各抽1张牌。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">守夜人</span> · 6点 · 3张
+        <br>打出守夜人的玩家本轮不会抽牌（无论胜负）。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">领主</span> · 6点 · 2张
+        <br>若领主获胜，该玩家可以额外从手中流放1张牌（加速清空手牌）。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">赏金猎人</span> · 6点 · 3张
+        <br>审判开始时，猜测对手的点数（0~9）。猜中则直接获胜。猜错则正常比较点数。
+      </div>
+
+      <div class="rules-card-entry">
+        <span class="rules-highlight">恶魔</span> · 7点 · 2张
+        <br>若恶魔获胜，恶魔玩家可以从自己手牌中选1张让对手拿走（可用于转移不利牌）。
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <h3>💥 特殊交互与边界情况</h3>
+      <ul>
+        <li><span class="rules-highlight">流氓 vs 任意：</span>对手技能被无效化，变为纯点数比较</li>
+        <li><span class="rules-highlight">表演家 vs 流氓：</span>表演家复制"无效化技能"→ 双方技能均无效 → 纯点数比较（2 vs 3，流氓胜）</li>
+        <li><span class="rules-highlight">赏金猎人 vs 赏金猎人：</span>防守方（被审判者）先猜，进攻方（审判发起者）后猜。任一方猜中即该方获胜</li>
+        <li><span class="rules-highlight">行尸走肉被审判：</span>对手将行尸走肉加入手牌（手牌+1），双方都不抽牌</li>
+        <li><span class="rules-highlight">小偷被审判：</span>小偷玩家拿走对手的牌，小偷牌被流放。不触发胜负抽牌</li>
+        <li><span class="rules-highlight">僵尸的限制：</span>限制所有出牌（包括面朝下和面朝上），点数 ≤ 3 的牌均不可打出。僵尸自身（5点）不受此限制</li>
+        <li><span class="rules-highlight">美杜莎进场：</span>审判开始时全员抽牌，在胜负结算之前执行</li>
+        <li><span class="rules-highlight">守夜人免疫抽牌：</span>即使输了审判也不抽牌</li>
+        <li><span class="rules-highlight">恶魔的策略：</span>恶魔赢了可以把僵尸、行尸走肉等不利牌转给对手</li>
+        <li><span class="rules-highlight">胆小鬼 vs 高点数：</span>对手点数 > 5 时胆小鬼获胜，即克制6点和7点的牌</li>
+        <li><span class="rules-highlight">士兵 vs 士兵：</span>双方都是5点时触发特殊规则，比较手牌数量</li>
+      </ul>
+    </div>
+
+    <div class="rules-section">
+      <h3>💡 策略小贴士</h3>
+      <ul>
+        <li>低点数牌（囚犯、小偷、胆小鬼等）适合面朝下打出，期望全员跳过流放掉</li>
+        <li>手中有僵尸时要注意，它会限制你能审判出的牌（≤3点不可用）</li>
+        <li>胆小鬼只有2点，但能克制美杜莎(6)、守夜人(6)、领主(6)、赏金猎人(6)、恶魔(7)</li>
+        <li>赏金猎人能一击制胜，但猜错就只能靠6点硬拼</li>
+        <li>牧羊人输了也不亏——可以从3张中选最好的1张</li>
+        <li>守夜人适合主动发起审判，即使输了也不用抽牌</li>
+        <li>领主赢了可以多流放1张手牌，是加速清牌的利器</li>
+        <li>恶魔赢了可以把手中的"毒牌"（如僵尸）塞给对手</li>
+        <li>佣兵面对高点数牌时输了也不亏（对手>6点时免罚）</li>
+        <li>注意观察对手手牌数量，手牌少的玩家更可能在冒险出牌</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
